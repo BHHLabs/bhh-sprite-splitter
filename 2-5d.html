@@ -3,11 +3,12 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#23374a,#0c1724 55%);font-family:system-ui,sans-serif;color:#edf4fb}main{max-width:1200px;margin:auto;padding:16px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.brand{font-size:11px;letter-spacing:3px;color:#75b5bc}h1{font-size:clamp(18px,3vw,28px);margin:3px 0}p{margin:6px 0;color:var(--muted);font-size:13px;line-height:1.5}.tags{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--gold)}.stage{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #456078;border-radius:16px;background:#111c2c;box-shadow:0 10px 30px #0005}canvas{width:100%;height:100%;display:block}#comboBadge,#debugBadge{position:absolute;top:9px;left:10px;color:var(--gold);background:#0009;padding:6px 10px;border-radius:7px;font-weight:bold}#debugBadge{left:auto;right:10px}.hidden{display:none!important}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:14px;margin-top:12px}.box{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px}h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;margin:0 0 10px;color:#b3c4d4}button,input,select{font:inherit}button,select{cursor:pointer;background:#20374c;border:1px solid #415b70;border-radius:8px;color:#fff;padding:9px 11px;font-size:13px;touch-action:manipulation}button:hover{background:#304b63}button:active{transform:scale(.96)}label{display:block;font-size:12px;color:#c4d7e4}input[type=file]{width:100%;margin:5px 0 8px;background:#0e1a29;padding:8px;border:1px dashed #4b6d84;border-radius:8px;font-size:11px}input[type=range]{width:100%;accent-color:#efbe65}select{width:100%;margin:5px 0 8px}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.touch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0}.dpad{display:grid;grid-template-columns:repeat(3,44px);gap:3px}.dpad button{height:44px;padding:0;font-size:18px;touch-action:none;user-select:none}.dpad .up{grid-column:2}.dpad .left{grid-column:1;grid-row:2}.dpad .down{grid-column:2;grid-row:2}.dpad .right{grid-column:3;grid-row:2}.attacks{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.attacks button{min-height:43px;background:#894c32}.attacks button:last-child{background:#25667a}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:8px 0}.grid>div{aspect-ratio:1;background:repeating-conic-gradient(#324355 0% 25%,#253447 0% 50%) 50%/12px 12px;display:grid;place-items:center;overflow:hidden;border-radius:4px}.grid canvas{width:100%;height:100%;object-fit:contain}.slider{display:grid;grid-template-columns:1fr 1fr;gap:8px}.accent{color:var(--gold)}.bg-amber-500\/20{background:#72572b!important}.note{font-size:11px;color:#b7c8d4}.dropzone{border:1px dashed #4b6d84;border-radius:8px;padding:8px}.touch-dir{touch-action:none}
 @media(max-width:780px){main{padding:8px}.layout{grid-template-columns:1fr}.stage{border-radius:10px}.tags{font-size:10px}header{align-items:flex-start}.box{padding:10px}.touch{gap:8px}.attacks button{padding:8px;font-size:11px}}
  .file-drop{display:block;margin-bottom:8px;padding:9px 10px;border-radius:10px;border:1px dashed #52738b;background:#101f30;transition:background .15s,border-color .15s}.file-drop strong{display:block;color:#f5ca78;font-size:13px;margin-bottom:3px}.file-drop small{display:block;color:#afc0d1;font-size:11px;line-height:1.4}.file-drop input[type=file]{margin:6px 0 0;border:0;padding:4px;background:transparent}.file-drop.dragover{background:#304b45;border-color:#fbd87d;outline:2px solid #efbe6577}.file-drop:focus-within{outline:2px solid #80c2cd}.file-drop .drop-name{font-size:11px;color:#8de1ca;overflow-wrap:anywhere}
+ .grid>button{position:relative;aspect-ratio:1;min-width:0;padding:3px;border:1px solid #466074;display:grid;place-items:center;background:repeating-conic-gradient(#324355 0% 25%,#253447 0% 50%) 50%/12px 12px;border-radius:5px;overflow:hidden}.grid>button.selected{border:2px solid #facc75;box-shadow:0 0 0 1px #facc75}.grid>button.drop-target{background:#425e51;border:2px dashed #9bffdc}.grid>button small{position:absolute;bottom:2px;left:2px;background:#0a192be0;padding:1px 3px;border-radius:3px;font-size:9px;color:#fff}.grid>button canvas{width:100%;height:100%;object-fit:contain;pointer-events:none}.part-editor{border:1px solid #536b83;border-radius:10px;padding:9px;margin:9px 0;background:#142a3b}.part-editor label{margin:5px 0}.manual-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.manual-controls>div{border:1px solid #314c62;border-radius:8px;padding:7px;min-width:0}.manual-controls select{font-size:11px;padding:5px}.manual-controls input{min-width:0}.manual-controls h3{margin:0;font-size:12px;color:#ffd18b}.manual-controls label{font-size:10px}.manual-mode canvas#gameCanvas{cursor:grab;touch-action:none}.manual-mode canvas#gameCanvas:active{cursor:grabbing}@media(max-width:550px){.manual-controls{grid-template-columns:1fr}.manual-controls>div{display:grid;grid-template-columns:1fr 1fr;gap:5px}.manual-controls select{grid-column:1/-1}}
 </style></head><body><main><header><div><div class="brand">BHHLABS / GAME LAB</div><h1>Thử nghiệm 2.5D · Chibi Rig</h1><p>Ghép đầu, thân và chân • Di chuyển theo chiều sâu Z</p></div><div class="tags"><span id="hudState">Đứng yên</span><span id="hudCoords">X: 0 | Z: 0</span></div></header>
 <div class="stage"><canvas id="gameCanvas" aria-label="Mô phỏng game 2.5D"></canvas><span id="comboBadge" class="hidden">COMBO ×1</span><span id="debugBadge" class="hidden">PIVOT</span></div>
 <div class="layout"><section><div class="box"><h2>Điều khiển</h2><p>WASD / mũi tên • J đấm • K đá • Space nhảy</p><div class="touch"><div class="dpad"><button data-dir="up" class="touch-dir up" aria-label="Lên">↑</button><button data-dir="left" class="touch-dir left" aria-label="Trái">←</button><button data-dir="down" class="touch-dir down" aria-label="Xuống">↓</button><button data-dir="right" class="touch-dir right" aria-label="Phải">→</button></div><div class="attacks"><button id="btnTouchPunch">ĐẤM</button><button id="btnTouchKick">ĐÁ</button><button id="btnTouchJump">NHẢY</button></div></div><div class="row"><button data-preview="idle" class="preview-btn">Đứng</button><button data-preview="walk" class="preview-btn">Chạy</button><button data-preview="punch" class="preview-btn">Đấm</button><button data-preview="heavyPunch" class="preview-btn">Đấm mạnh</button><button data-preview="kick" class="preview-btn">Đá xoáy</button><button data-preview="jump" class="preview-btn">Nhảy</button><button id="btnResetDummies">Đặt lại bao cát</button></div></div>
-<div class="box" style="margin-top:12px"><h2>Chỉnh ghép &amp; biểu cảm</h2><div class="row"><button id="btnToggleDebug">Chế độ Khung Xương: TẮT</button><button data-expr="smile" class="expr-btn">Cười</button><button data-expr="angry" class="expr-btn">Gắt</button><button data-expr="grin" class="expr-btn">Nhe răng</button><button data-expr="shock" class="expr-btn">Sốc</button></div><label>Tách mảnh <span id="explodeValue">0%</span><input id="explodeSlider" type="range" min="0" max="100" value="0"></label><div class="slider"><label>Kích thước nhân vật<input id="actorScale" type="range" min="55" max="170" value="100"></label><label>Độ cao đầu<input id="headY" type="range" min="-35" max="35" value="0"></label><label>Độ cao thân<input id="bodyY" type="range" min="-35" max="35" value="0"></label></div></div></section>
-<aside class="box"><h2>Nhập tài nguyên</h2><p id="topImportStatus" role="status" aria-live="polite" style="padding:8px;border:1px solid #4b6d84;border-radius:8px;color:#f5ca78">Chọn ảnh hoặc kéo vào vùng bên dưới.</p><label id="sheetDrop" class="file-drop"><strong>↓ Thả sprite sheet 6×6</strong><small>Kéo một ảnh PNG/JPG/WebP vào đây hoặc chọn tệp</small><input id="sheetFile" type="file" accept="image/png,image/jpeg,image/webp"><span id="sheetName" class="drop-name"></span></label><label id="partsDrop" class="file-drop"><strong>↓ Thả các PNG đã cắt</strong><small>Kéo nhiều ảnh cùng lúc từ một thư mục x1–x4 hoặc chọn tệp</small><input id="partFiles" type="file" multiple accept="image/png,image/jpeg,image/webp"><span id="partsName" class="drop-name"></span></label><p class="note">Hỗ trợ part_r01_c01.png, sprite_001.png … sprite_036.png (chọn một bộ x1–x4), hoặc head.png, body.png, legs.png. Tên lạ có thể xếp theo thứ tự số/tên bằng chế độ dưới đây.</p><label>Thứ tự ghép<select id="partOrder"><option value="auto">Theo tên chuẩn (tự nhận)</option><option value="nro">NRO: 6 đầu + 12 thân + chân (ID số liên tiếp)</option><option value="natural">Theo thứ tự tên A–Z / 1–36</option><option value="manual">Chọn ô riêng cho từng ảnh</option></select></label><label>Nhập thư mục PNG (Windows/Chrome)<input id="folderFiles" type="file" webkitdirectory multiple></label><div id="assignPanel" hidden style="border:1px solid #4b6d84;padding:8px;border-radius:8px"><p>Chọn ô đúng của từng mảnh rồi bấm Ghép. R1C1–2: đầu; R1C3–R3C6: thân; R4–R5 và R6C1: chân; R6C2–5: đầu.</p><div id="assignList"></div><button id="applyAssignments" type="button">Ghép các mảnh đã chọn</button></div><label>Xóa nền ở viền ô<select id="bgMode"><option value="none">Giữ nền / dùng PNG alpha</option><option value="white">Nền trắng (thử nghiệm)</option><option value="gray">Nền xám (thử nghiệm)</option></select></label><label id="mapDrop" class="file-drop"><strong>↓ Thả ảnh nền bản đồ</strong><small>Kéo một ảnh nền vào đây hoặc chọn tệp</small><input id="mapFile" type="file" accept="image/png,image/jpeg,image/webp"><span id="mapName" class="drop-name"></span></label><button id="clearFiles">Về mẫu mặc định</button><p id="importStatus" role="status">Chọn sprite sheet để tự cắt 36 ô. Ảnh chỉ đọc tại máy; không tải lên GitHub.</p><div class="grid" id="partsPreview"></div><p class="note">Lưới đồng đều: đầu r1c1/2 và r6c2–5; thân hàng 1–3; chân hàng 4–6. Cần ảnh trong suốt để ghép đẹp; xóa nền tự động có thể không sạch. Nhân vật đổi hướng bằng lật trái/phải; chưa có sprite trước/sau.</p></aside></div>
+<div class="box" style="margin-top:12px"><h2>Chỉnh ghép &amp; biểu cảm</h2><div class="row"><button id="btnToggleDebug">Chế độ Khung Xương: TẮT</button><button data-expr="smile" class="expr-btn">Cười</button><button data-expr="angry" class="expr-btn">Gắt</button><button data-expr="grin" class="expr-btn">Nhe răng</button><button data-expr="shock" class="expr-btn">Sốc</button></div><label>Tách mảnh <span id="explodeValue">0%</span><input id="explodeSlider" type="range" min="0" max="100" value="0"></label><div class="part-editor"><h2>Ghép nhân vật thủ công</h2><label><input type="checkbox" id="manualMode"> Bật tự ghép (giữ mảnh đã chọn)</label><p>Chọn đầu, thân, chân bên dưới. Khi bật, kéo trực tiếp từng mảnh trên nhân vật để căn vị trí, hoặc chỉnh X/Y; tắt để về hoạt ảnh tự động.</p><div id="manualControls" class="manual-controls"></div><button id="resetManual">Đặt lại vị trí ghép</button></div><div class="slider"><label>Kích thước nhân vật<input id="actorScale" type="range" min="55" max="170" value="100"></label><label>Độ cao đầu<input id="headY" type="range" min="-35" max="35" value="0"></label><label>Độ cao thân<input id="bodyY" type="range" min="-35" max="35" value="0"></label></div></div></section>
+<aside class="box"><h2>Nhập tài nguyên</h2><p id="topImportStatus" role="status" aria-live="polite" style="padding:8px;border:1px solid #4b6d84;border-radius:8px;color:#f5ca78">Chọn ảnh hoặc kéo vào vùng bên dưới.</p><label id="sheetDrop" class="file-drop"><strong>↓ Thả sprite sheet 6×6</strong><small>Kéo một ảnh PNG/JPG/WebP vào đây hoặc chọn tệp</small><input id="sheetFile" type="file" accept="image/png,image/jpeg,image/webp"><span id="sheetName" class="drop-name"></span></label><label id="partsDrop" class="file-drop"><strong>↓ Thả các PNG đã cắt</strong><small>Kéo nhiều ảnh cùng lúc từ một thư mục x1–x4 hoặc chọn tệp</small><input id="partFiles" type="file" multiple accept="image/png,image/jpeg,image/webp"><span id="partsName" class="drop-name"></span></label><p class="note">Hỗ trợ part_r01_c01.png, sprite_001.png … sprite_036.png (chọn một bộ x1–x4), hoặc head.png, body.png, legs.png. Tên lạ có thể xếp theo thứ tự số/tên bằng chế độ dưới đây.</p><label>Thứ tự ghép<select id="partOrder"><option value="auto">Theo tên chuẩn (tự nhận)</option><option value="nro">NRO: 6 đầu + 12 thân + chân (ID số liên tiếp)</option><option value="natural">Theo thứ tự tên A–Z / 1–36</option><option value="manual">Chọn ô riêng cho từng ảnh</option></select></label><label>Nhập thư mục PNG (Windows/Chrome)<input id="folderFiles" type="file" webkitdirectory multiple></label><div id="assignPanel" hidden style="border:1px solid #4b6d84;padding:8px;border-radius:8px"><p>Chọn ô đúng của từng mảnh rồi bấm Ghép. R1C1–2: đầu; R1C3–R3C6: thân; R4–R5 và R6C1: chân; R6C2–5: đầu.</p><div id="assignList"></div><button id="applyAssignments" type="button">Ghép các mảnh đã chọn</button></div><label>Xóa nền ở viền ô<select id="bgMode"><option value="none">Giữ nền / dùng PNG alpha</option><option value="white">Nền trắng (thử nghiệm)</option><option value="gray">Nền xám (thử nghiệm)</option></select></label><label id="mapDrop" class="file-drop"><strong>↓ Thả ảnh nền bản đồ</strong><small>Kéo một ảnh nền vào đây hoặc chọn tệp</small><input id="mapFile" type="file" accept="image/png,image/jpeg,image/webp"><span id="mapName" class="drop-name"></span></label><button id="clearFiles">Về mẫu mặc định</button><p id="importStatus" role="status">Chọn sprite sheet để tự cắt 36 ô. Ảnh chỉ đọc tại máy; không tải lên GitHub.</p><div class="part-editor"><h2>Kho mảnh · thêm / xóa / đổi</h2><p>Chọn một ô bên dưới, sau đó thêm hoặc thay ảnh, hoặc kéo một mảnh sang ô khác để đổi chỗ. Chỉ sửa bản xem thử, không xóa tệp gốc.</p><p id="slotSelected" class="accent">Ô 01 (R1C1) · Trống</p><label>Thêm / thay ảnh cho ô đang chọn<input id="slotFile" type="file" accept="image/png,image/jpeg,image/webp"></label><div class="row"><button id="deleteSlot">Xóa mảnh</button><button id="undoSlot" disabled>Hoàn tác</button></div><div class="grid" id="partsPreview"></div></div><p class="note">Lưới đồng đều: đầu r1c1/2 và r6c2–5; thân hàng 1–3; chân hàng 4–6. Cần ảnh trong suốt để ghép đẹp; xóa nền tự động có thể không sạch. Nhân vật đổi hướng bằng lật trái/phải; chưa có sprite trước/sau.</p></aside></div>
 <footer><p>Sandbox chơi đơn · Không cần tài khoản · Chưa phải MMO hoặc map có vật lý hoàn chỉnh.</p></footer></main><script>
     // =========================================================================
     // CẤU HÌNH CANVAS & HỆ TỌA ĐỘ 2.5D
@@ -615,10 +616,17 @@
       if(player.state==='heavyPunch'){torso=player.stateTimer<.18?12:13;legs=27;}
       if(player.state==='kick'){torso=4;legs=player.stateTimer<.19?28:29;}
       const gap=explodeAmount*35, dy=+document.getElementById('headY').value, by=+document.getElementById('bodyY').value;
-      if(parts.length){
-        drawPart(legs,0,0+gap*.25,64,false,'Chân');
-        drawPart(torso,0,-40+bob+by,77,false,'Thân');
-        drawPart(head,0,-83+bob+dy-gap,72,false,'Đầu');
+      partBounds=[];
+      if(parts.some(Boolean)||manualMode){
+        if(manualMode){
+          drawPart(manualParts.legs,manualAdjust.legs.x,manualAdjust.legs.y+gap*.25,64*manualAdjust.legs.size/100,false,'Chân');
+          drawPart(manualParts.body,manualAdjust.body.x,-40+bob+by+manualAdjust.body.y,77*manualAdjust.body.size/100,false,'Thân');
+          drawPart(manualParts.head,manualAdjust.head.x,-83+bob+dy-gap+manualAdjust.head.y,72*manualAdjust.head.size/100,false,'Đầu');
+        }else{
+          drawPart(legs,0,0+gap*.25,64,false,'Chân');
+          drawPart(torso,0,-40+bob+by,77,false,'Thân');
+          drawPart(head,0,-83+bob+dy-gap,72,false,'Đầu');
+        }
       }else{
         ctx.fillStyle='#ede6ca';ctx.strokeStyle='#142a3e';ctx.lineWidth=2;
         ctx.beginPath();ctx.roundRect(-19,-31,38,30,10);ctx.fill();ctx.stroke();
@@ -632,10 +640,13 @@
     }
     function drawPart(index,x,y,width,unused,label){
       let p=parts[index];
+      if(manualMode&&!p)return;
       if(!p||!p.width||!p.height){const indexes=label==='Đầu'?[0,1,31,32,33,34]:label==='Thân'?[3,2,4,5,6,7,8,9,10,11,12,13,14,15,16,17]:[19,18,20,21,22,23,24,25,26,27,28,29,30];p=indexes.map(i=>parts[i]).find(Boolean);}
       if(!p)return;
       const ref=parts[0]||parts[1]||parts[31]||parts[32]||parts[33]||parts[34];
-      const w=nativeRig&&ref?72*p.width/ref.width:width,h=w*p.height/p.width;
+      const nominal=label==='Đầu'?72:label==='Thân'?77:64;
+      const w=nativeRig&&ref?72*p.width/ref.width*(width/nominal):width,h=w*p.height/p.width;
+      if(manualMode)partBounds.push({role:label==='Đầu'?'head':label==='Thân'?'body':'legs',x:x-w/2,y:y-h,w,h});
       ctx.drawImage(p,x-w/2,y-h,w,h);
       if(showDebug){drawDebugBox(w,h,x-w/2,y-h,'#ffcf66',label);drawPivot(x,y,'#ffcf66');}
     }
@@ -707,7 +718,8 @@
     });
   
 // Các tệp được đọc ngay trong trình duyệt, không tải lên máy chủ.
-let parts=[], sheetImage=null, mapImage=null, nativeRig=false;
+let parts=Array(36).fill(null), sheetImage=null, mapImage=null, nativeRig=false;
+let selectedSlot=0,slotHistory=[],manualMode=false,manualParts={head:0,body:3,legs:19},manualAdjust={head:{x:0,y:0,size:100},body:{x:0,y:0,size:100},legs:{x:0,y:0,size:100}},partBounds=[],manualDrag=null;
 let uploadNonce=0,mapNonce=0;
 const $id=id=>document.getElementById(id);
 function status(s){$id('importStatus').textContent=s;$id('topImportStatus').textContent=s;}
@@ -738,14 +750,91 @@ function cropCell(im,row,col,mode){
 }
 function splitSheet(){
   if(!sheetImage)return;
-  const mode=$id('bgMode').value;parts=Array.from({length:36},(_,i)=>cropCell(sheetImage,Math.floor(i/6),i%6,mode));
+  slotHistory=[];const mode=$id('bgMode').value;parts=Array.from({length:36},(_,i)=>cropCell(sheetImage,Math.floor(i/6),i%6,mode));
   renderPartPreview();
   status('Đã đọc lưới 6×6: '+parts.filter(Boolean).length+'/36 ô có điểm ảnh. Cân chỉnh vị trí ghép nếu cần.');
 }
+function slotLabel(i){return 'R'+(Math.floor(i/6)+1)+'C'+(i%6+1);}
+function updateSelected(){
+ $id('slotSelected').textContent='Ô '+String(selectedSlot+1).padStart(2,'0')+' ('+slotLabel(selectedSlot)+') · '+(parts[selectedSlot]?'Có ảnh':'Trống');
+ $id('deleteSlot').disabled=!parts[selectedSlot];$id('undoSlot').disabled=!slotHistory.length;
+ for(const b of $id('partsPreview').querySelectorAll('button')){const active=+b.dataset.slot===selectedSlot;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));}
+}
+function saveSlotHistory(){slotHistory.push({parts:parts.slice(),nativeRig,sheetImage,manualParts:{...manualParts}});if(slotHistory.length>8)slotHistory.shift();}
+function swapSlots(a,b){
+ if(!Number.isInteger(a)||a<0||a>=36||!Number.isInteger(b)||b<0||b>=36||a===b)return false;
+ if(!parts[a])return false;saveSlotHistory();sheetImage=null;[parts[a],parts[b]]=[parts[b],parts[a]];
+ for(const role of Object.keys(manualParts)){if(manualParts[role]===a)manualParts[role]=b;else if(manualParts[role]===b)manualParts[role]=a;}
+ selectedSlot=b;renderPartPreview();status('Đã đổi ô '+slotLabel(a)+' ↔ '+slotLabel(b));return true;
+}
+async function putSlot(file,i){
+ if(!file)return;const n=++uploadNonce;
+ try{const im=await loadImage(file);if(n!==uploadNonce)return;
+ const p=trimPNG(im);if(!p)throw Error('Ảnh hoàn toàn trong suốt.');
+ saveSlotHistory();sheetImage=null;parts[i]=p;selectedSlot=i;renderPartPreview();status('Đã thêm / thay ảnh ô '+slotLabel(i)+'.');
+ }catch(err){if(n===uploadNonce)status(err.message);}
+}
 function renderPartPreview(){
   const preview=$id('partsPreview');preview.replaceChildren();
-  for(let i=0;i<36;i++){const cell=document.createElement('div');cell.title='Hàng '+(Math.floor(i/6)+1)+' / Cột '+(i%6+1);const p=parts[i];if(p){const c=document.createElement('canvas');c.width=p.width;c.height=p.height;c.getContext('2d').drawImage(p,0,0);cell.append(c);}preview.append(cell);}
+  for(let i=0;i<36;i++){
+   const b=document.createElement('button');b.type='button';b.dataset.slot=i;b.title=slotLabel(i)+(parts[i]?' · Có ảnh':' · Trống');b.setAttribute('aria-label','Ô '+slotLabel(i)+(parts[i]?' có ảnh':' trống'));b.draggable=!!parts[i];
+   const p=parts[i];if(p){const c=document.createElement('canvas');c.width=p.width;c.height=p.height;c.getContext('2d').drawImage(p,0,0);b.append(c);}
+   const tag=document.createElement('small');tag.textContent=slotLabel(i);b.append(tag);
+   b.onclick=()=>{selectedSlot=i;updateSelected();};
+   b.addEventListener('dragstart',e=>{e.dataTransfer.setData('application/x-bhh-slot',String(i));e.dataTransfer.effectAllowed='move';});
+   b.addEventListener('dragover',e=>{e.preventDefault();e.stopPropagation();b.classList.add('drop-target');});
+   b.addEventListener('dragleave',()=>b.classList.remove('drop-target'));
+   b.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();b.classList.remove('drop-target');
+      const files=Array.from(e.dataTransfer?.files||[]);
+      if(files.length===1){putSlot(files[0],i);return;}
+      if(files.length>1){status('Mỗi ô chỉ nhận một ảnh.');return;}
+      const from=e.dataTransfer?.getData('application/x-bhh-slot');if(from!==''&&from!=null)swapSlots(Number(from),i);
+   });
+   preview.append(b);
+  }
+  updateSelected();updateManualOptions();
 }
+$id('slotFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)putSlot(f,selectedSlot);});
+$id('deleteSlot').onclick=()=>{if(!parts[selectedSlot])return;uploadNonce++;saveSlotHistory();sheetImage=null;parts[selectedSlot]=null;for(const role of Object.keys(manualParts))if(manualParts[role]===selectedSlot)manualParts[role]=-1;renderPartPreview();status('Đã bỏ mảnh ô '+slotLabel(selectedSlot)+'.');};
+$id('undoSlot').onclick=()=>{if(!slotHistory.length)return;uploadNonce++;const previous=slotHistory.pop();parts=previous.parts;nativeRig=previous.nativeRig;sheetImage=previous.sheetImage;manualParts=previous.manualParts;renderPartPreview();status('Đã hoàn tác chỉnh sửa gần nhất.');};
+const roleNames={head:'Đầu',body:'Thân / tay',legs:'Quần / chân'};
+function updateManualOptions(){
+ for(const role of Object.keys(roleNames)){
+  const sel=$id('manual-'+role);if(!sel)continue;sel.replaceChildren(new Option('Không hiển thị','-1'));
+  parts.forEach((p,i)=>{if(p)sel.add(new Option(slotLabel(i)+' · ô '+(i+1),String(i)));});
+  sel.value=parts[manualParts[role]]?String(manualParts[role]):'-1';
+ }
+}
+function renderManualControls(){
+ const host=$id('manualControls');host.replaceChildren();
+ for(const role of Object.keys(roleNames)){
+   const box=document.createElement('div'),h=document.createElement('h3');h.textContent=roleNames[role];box.append(h);
+   const sel=document.createElement('select');sel.id='manual-'+role;sel.setAttribute('aria-label','Mảnh '+roleNames[role]);sel.onchange=()=>{manualParts[role]=+sel.value;$id('manualMode').checked=true;setManual(true);};box.append(sel);
+   for(const [axis,min,max,start] of [['x',-90,90,0],['y',-90,90,0],['size',30,180,100]]){
+      const l=document.createElement('label');l.textContent=(axis==='size'?'Tỉ lệ %':axis.toUpperCase())+' ';
+      const value=document.createElement('span');value.id=role+'-'+axis+'-value';value.textContent=manualAdjust[role][axis];l.append(value);
+      const range=document.createElement('input');range.type='range';range.min=min;range.max=max;range.value=manualAdjust[role][axis];range.id=role+'-'+axis;range.setAttribute('aria-label',roleNames[role]+' '+axis);
+      range.oninput=()=>{manualAdjust[role][axis]=+range.value;value.textContent=range.value;$id('manualMode').checked=true;setManual(true);};
+      l.append(range);box.append(l);
+   }
+   host.append(box);
+ }
+ updateManualOptions();
+}
+function setManual(value){manualMode=value;document.body.classList.toggle('manual-mode',value);}
+$id('manualMode').onchange=e=>setManual(e.target.checked);
+$id('resetManual').onclick=()=>{for(const role of Object.keys(roleNames))manualAdjust[role]={x:0,y:0,size:100};renderManualControls();};
+function localPointer(e){
+ const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*WORLD_W/r.width,y=(e.clientY-r.top)*WORLD_H/r.height;
+ const depth=.86+.26*(player.z-LANE_TOP_Z)/(LANE_BOTTOM_Z-LANE_TOP_Z),scale=Number($id('actorScale').value)/100*depth;
+ return {x:(x-player.x)/(scale*player.facing),y:(y-player.z+player.y)/scale};
+}
+canvas.addEventListener('pointerdown',e=>{if(!manualMode)return;const q=localPointer(e);const hit=partBounds.slice().reverse().find(b=>q.x>=b.x&&q.x<=b.x+b.w&&q.y>=b.y&&q.y<=b.y+b.h);if(!hit)return;e.preventDefault();manualDrag={role:hit.role,q,base:{...manualAdjust[hit.role]}};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!manualDrag)return;const q=localPointer(e),d=manualDrag,clamp=v=>Math.max(-90,Math.min(90,Math.round(v)));manualAdjust[d.role].x=clamp(d.base.x+q.x-d.q.x);manualAdjust[d.role].y=clamp(d.base.y+q.y-d.q.y);
+ for(const axis of ['x','y']){$id(d.role+'-'+axis).value=manualAdjust[d.role][axis];$id(d.role+'-'+axis+'-value').textContent=manualAdjust[d.role][axis];}
+});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,()=>manualDrag=null);
+renderManualControls();renderPartPreview();
 function partSlot(name){
   const base=name.toLowerCase().replace(/\.(png|jpe?g|webp)$/,'').replace(/[_-]x[1-4]$/,'');
   let m=base.match(/(?:^|[_-])r0?([1-6])[_-]?c0?([1-6])$/);
@@ -829,7 +918,7 @@ async function importParts(files,assignedSlots=null){
     }
     if(n!==uploadNonce)return;
     if(!next.some(Boolean))throw Error('Tất cả ảnh đều trống.');
-    sheetImage=null;parts=next;nativeRig=!!plan.native;$id('sheetFile').value='';$id('sheetName').textContent='';$id('partsName').textContent=files.length+' tệp ảnh';renderPartPreview();
+    sheetImage=null;slotHistory=[];parts=next;nativeRig=!!plan.native;$id('sheetFile').value='';$id('sheetName').textContent='';$id('partsName').textContent=files.length+' tệp ảnh';renderPartPreview();
     status((nativeRig?'Đã nhập NRO: ':'Đã nhập ')+next.filter(Boolean).length+'/36 mảnh PNG. '+(nativeRig?'6 đầu + 12 thân + '+(files.length-18)+' chân. ':'')+'Nếu thiếu ô hoạt ảnh, dùng mảnh cùng loại mặc định.');
   }catch(err){if(n===uploadNonce)status(err.message);}
 }
@@ -859,5 +948,5 @@ bindDrop($id('mapDrop'),$id('mapFile'),importMap);
 document.addEventListener('dragover',e=>{if(Array.from(e.dataTransfer?.types||[]).includes('Files'))e.preventDefault();});
 document.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length){e.preventDefault();status('Thả ảnh vào một trong ba vùng Nhập tài nguyên.');}});
 $id('bgMode').addEventListener('change',splitSheet);
-$id('clearFiles').onclick=()=>{uploadNonce++;mapNonce++;sheetImage=mapImage=null;parts=[];nativeRig=false;clearAssignments();$id('folderFiles').value='';$id('partsPreview').replaceChildren();$id('sheetFile').value=$id('partFiles').value=$id('mapFile').value='';['sheetName','partsName','mapName'].forEach(id=>$id(id).textContent='');status('Đã về mẫu mặc định.');};
+$id('clearFiles').onclick=()=>{uploadNonce++;mapNonce++;sheetImage=mapImage=null;parts=Array(36).fill(null);slotHistory=[];nativeRig=false;$id('manualMode').checked=false;setManual(false);manualParts={head:0,body:3,legs:19};renderPartPreview();clearAssignments();$id('folderFiles').value='';$id('sheetFile').value=$id('partFiles').value=$id('mapFile').value='';['sheetName','partsName','mapName'].forEach(id=>$id(id).textContent='');status('Đã về mẫu mặc định.');};
 </script></body></html>
