@@ -6,7 +6,7 @@
 <div class="stage"><canvas id="gameCanvas" aria-label="Mô phỏng game 2.5D"></canvas><span id="comboBadge" class="hidden">COMBO ×1</span><span id="debugBadge" class="hidden">PIVOT</span></div>
 <div class="layout"><section><div class="box"><h2>Điều khiển</h2><p>WASD / mũi tên • J đấm • K đá • Space nhảy</p><div class="touch"><div class="dpad"><button data-dir="up" class="touch-dir up" aria-label="Lên">↑</button><button data-dir="left" class="touch-dir left" aria-label="Trái">←</button><button data-dir="down" class="touch-dir down" aria-label="Xuống">↓</button><button data-dir="right" class="touch-dir right" aria-label="Phải">→</button></div><div class="attacks"><button id="btnTouchPunch">ĐẤM</button><button id="btnTouchKick">ĐÁ</button><button id="btnTouchJump">NHẢY</button></div></div><div class="row"><button data-preview="idle" class="preview-btn">Đứng</button><button data-preview="walk" class="preview-btn">Chạy</button><button data-preview="punch" class="preview-btn">Đấm</button><button data-preview="heavyPunch" class="preview-btn">Đấm mạnh</button><button data-preview="kick" class="preview-btn">Đá xoáy</button><button data-preview="jump" class="preview-btn">Nhảy</button><button id="btnResetDummies">Đặt lại bao cát</button></div></div>
 <div class="box" style="margin-top:12px"><h2>Chỉnh ghép &amp; biểu cảm</h2><div class="row"><button id="btnToggleDebug">Chế độ Khung Xương: TẮT</button><button data-expr="smile" class="expr-btn">Cười</button><button data-expr="angry" class="expr-btn">Gắt</button><button data-expr="grin" class="expr-btn">Nhe răng</button><button data-expr="shock" class="expr-btn">Sốc</button></div><label>Tách mảnh <span id="explodeValue">0%</span><input id="explodeSlider" type="range" min="0" max="100" value="0"></label><div class="slider"><label>Kích thước nhân vật<input id="actorScale" type="range" min="55" max="170" value="100"></label><label>Độ cao đầu<input id="headY" type="range" min="-35" max="35" value="0"></label><label>Độ cao thân<input id="bodyY" type="range" min="-35" max="35" value="0"></label></div></div></section>
-<aside class="box"><h2>Nhập tài nguyên</h2><label>Ảnh sprite sheet 6×6 (PNG/JPG/WebP)<input id="sheetFile" type="file" accept="image/png,image/jpeg,image/webp"></label><label>Xóa nền ở viền ô<select id="bgMode"><option value="none">Giữ nền / dùng PNG alpha</option><option value="white">Nền trắng (thử nghiệm)</option><option value="gray">Nền xám (thử nghiệm)</option></select></label><label>Ảnh nền bản đồ<input id="mapFile" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="clearFiles">Về mẫu mặc định</button><p id="importStatus" role="status">Chọn sprite sheet để tự cắt 36 ô. Ảnh chỉ đọc tại máy; không tải lên GitHub.</p><div class="grid" id="partsPreview"></div><p class="note">Lưới đồng đều: đầu r1c1/2 và r6c2–5; thân hàng 1–3; chân hàng 4–6. Cần ảnh trong suốt để ghép đẹp; xóa nền tự động có thể không sạch. Nhân vật đổi hướng bằng lật trái/phải; chưa có sprite trước/sau.</p></aside></div>
+<aside class="box"><h2>Nhập tài nguyên</h2><label>Ảnh sprite sheet 6×6 (PNG/JPG/WebP)<input id="sheetFile" type="file" accept="image/png,image/jpeg,image/webp"></label><label>Hoặc nhập từng PNG đã cắt (chọn nhiều ảnh)<input id="partFiles" type="file" multiple accept="image/png"></label><p class="note">Hỗ trợ part_r01_c01.png, sprite_001.png … sprite_036.png (chọn một bộ x1–x4), hoặc head.png, body.png, legs.png. Không tự đoán thứ tự tên lạ.</p><label>Xóa nền ở viền ô<select id="bgMode"><option value="none">Giữ nền / dùng PNG alpha</option><option value="white">Nền trắng (thử nghiệm)</option><option value="gray">Nền xám (thử nghiệm)</option></select></label><label>Ảnh nền bản đồ<input id="mapFile" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="clearFiles">Về mẫu mặc định</button><p id="importStatus" role="status">Chọn sprite sheet để tự cắt 36 ô. Ảnh chỉ đọc tại máy; không tải lên GitHub.</p><div class="grid" id="partsPreview"></div><p class="note">Lưới đồng đều: đầu r1c1/2 và r6c2–5; thân hàng 1–3; chân hàng 4–6. Cần ảnh trong suốt để ghép đẹp; xóa nền tự động có thể không sạch. Nhân vật đổi hướng bằng lật trái/phải; chưa có sprite trước/sau.</p></aside></div>
 <footer><p>Sandbox chơi đơn · Không cần tài khoản · Chưa phải MMO hoặc map có vật lý hoàn chỉnh.</p></footer></main><script>
     // =========================================================================
     // CẤU HÌNH CANVAS & HỆ TỌA ĐỘ 2.5D
@@ -631,7 +631,7 @@
     }
     function drawPart(index,x,y,width,unused,label){
       let p=parts[index];
-      if(!p||!p.width||!p.height)p=parts[label==='Đầu'?0:label==='Thân'?3:19];
+      if(!p||!p.width||!p.height){const indexes=label==='Đầu'?[0,1,31,32,33,34]:label==='Thân'?[3,2,4,5,6,7,8,9,10,11,12,13,14,15,16,17]:[19,18,20,21,22,23,24,25,26,27,28,29,30];p=indexes.map(i=>parts[i]).find(Boolean);}
       if(!p)return;
       const w=width,h=width*p.height/p.width;
       ctx.drawImage(p,x-w/2,y-h,w,h);
@@ -736,12 +736,61 @@ function cropCell(im,row,col,mode){
 function splitSheet(){
   if(!sheetImage)return;
   const mode=$id('bgMode').value;parts=Array.from({length:36},(_,i)=>cropCell(sheetImage,Math.floor(i/6),i%6,mode));
-  const preview=$id('partsPreview');preview.replaceChildren();
-  for(let i=0;i<36;i++){const cell=document.createElement('div');cell.title='Hàng '+(Math.floor(i/6)+1)+' / Cột '+(i%6+1);const p=parts[i];if(p){const c=document.createElement('canvas');c.width=p.width;c.height=p.height;c.getContext('2d').drawImage(p,0,0);cell.append(c);}preview.append(cell);}
+  renderPartPreview();
   status('Đã đọc lưới 6×6: '+parts.filter(Boolean).length+'/36 ô có điểm ảnh. Cân chỉnh vị trí ghép nếu cần.');
 }
-$id('sheetFile').addEventListener('change',async e=>{const n=++uploadNonce;try{const im=await loadImage(e.target.files[0]);if(n!==uploadNonce)return;sheetImage=im;splitSheet();}catch(err){if(n===uploadNonce)status(err.message);}});
+function renderPartPreview(){
+  const preview=$id('partsPreview');preview.replaceChildren();
+  for(let i=0;i<36;i++){const cell=document.createElement('div');cell.title='Hàng '+(Math.floor(i/6)+1)+' / Cột '+(i%6+1);const p=parts[i];if(p){const c=document.createElement('canvas');c.width=p.width;c.height=p.height;c.getContext('2d').drawImage(p,0,0);cell.append(c);}preview.append(cell);}
+}
+function partSlot(name){
+  const base=name.toLowerCase().replace(/\.png$/,'');
+  let m=base.match(/(?:^|[_-])r0?([1-6])[_-]?c0?([1-6])$/);
+  if(m)return (+m[1]-1)*6+(+m[2]-1);
+  if(/(?:^|[_-])r\d+[_-]?c\d+$/.test(base))return -1;
+  const named={head:0,body:3,torso:3,legs:19,leg:19,dau:0,than:3,chan:19};
+  if(Object.hasOwn(named,base))return named[base];
+  m=base.match(/(?:^|[_-])(\d{1,3})$/);
+  if(m&&+m[1]>=1&&+m[1]<=36)return +m[1]-1;
+  return -1;
+}
+function trimPNG(im){
+  const c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+  const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
+  const d=g.getImageData(0,0,c.width,c.height).data;
+  let l=c.width,t=c.height,r=-1,b=-1;
+  for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>20){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
+  if(r<0)return null;
+  const out=document.createElement('canvas');out.width=r-l+1;out.height=b-t+1;out.getContext('2d').drawImage(c,l,t,out.width,out.height,0,0,out.width,out.height);return out;
+}
+$id('partFiles').addEventListener('change',async e=>{
+  const files=Array.from(e.target.files||[]);if(!files.length)return;
+  const n=++uploadNonce;
+  try{
+    if(files.length>36)throw Error('Chỉ chọn tối đa 36 PNG, từ một thư mục x1–x4.');
+    const occupied=new Set(),slots=files.map(f=>{
+      if(f.type!=='image/png')throw Error('Chỉ nhận mảnh PNG.');
+      const i=partSlot(f.name);
+      if(i<0)throw Error('Tên chưa nhận diện: '+f.name+'. Đặt tên part_r01_c01.png hoặc sprite_001.png.');
+      if(occupied.has(i))throw Error('Trùng ô '+(i+1)+'. Chỉ nhập một bộ kích thước.');
+      occupied.add(i);return i;
+    });
+    status('Đang đọc '+files.length+' ảnh PNG…');
+    const next=Array(36).fill(null);let pixels=0;
+    for(let j=0;j<files.length;j++){
+      if(n!==uploadNonce)return;
+      const im=await loadImage(files[j]);pixels+=im.width*im.height;
+      if(pixels>16*1024*1024)throw Error('Tổng ảnh quá lớn. Chọn bộ kích thước nhỏ hơn.');
+      next[slots[j]]=trimPNG(im);
+    }
+    if(n!==uploadNonce)return;
+    if(!next.some(Boolean))throw Error('Tất cả ảnh đều trống.');
+    sheetImage=null;parts=next;$id('sheetFile').value='';renderPartPreview();
+    status('Đã nhập '+next.filter(Boolean).length+'/36 mảnh PNG. Nếu thiếu ô hoạt ảnh, dùng mảnh cùng loại mặc định.');
+  }catch(err){if(n===uploadNonce)status(err.message);}
+});
+$id('sheetFile').addEventListener('change',async e=>{const n=++uploadNonce;try{const im=await loadImage(e.target.files[0]);if(n!==uploadNonce)return;sheetImage=im;$id('partFiles').value='';splitSheet();}catch(err){if(n===uploadNonce)status(err.message);}});
 $id('bgMode').addEventListener('change',splitSheet);
 $id('mapFile').addEventListener('change',async e=>{const n=++mapNonce;try{const im=await loadImage(e.target.files[0]);if(n!==mapNonce)return;mapImage=im;status('Đã nạp nền '+im.width+'×'+im.height+'. Nền chỉ để mô phỏng hình ảnh, chưa có va chạm theo map.');}catch(err){if(n===mapNonce)status(err.message);}});
-$id('clearFiles').onclick=()=>{uploadNonce++;mapNonce++;sheetImage=mapImage=null;parts=[];$id('partsPreview').replaceChildren();$id('sheetFile').value=$id('mapFile').value='';status('Đã về mẫu mặc định.');};
+$id('clearFiles').onclick=()=>{uploadNonce++;mapNonce++;sheetImage=mapImage=null;parts=[];$id('partsPreview').replaceChildren();$id('sheetFile').value=$id('partFiles').value=$id('mapFile').value='';status('Đã về mẫu mặc định.');};
 </script></body></html>
