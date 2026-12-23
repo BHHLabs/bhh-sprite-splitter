@@ -7,7 +7,7 @@
 <div class="stage"><canvas id="gameCanvas" aria-label="Mô phỏng game 2.5D"></canvas><span id="comboBadge" class="hidden">COMBO ×1</span><span id="debugBadge" class="hidden">PIVOT</span></div>
 <div class="layout"><section><div class="box"><h2>Điều khiển</h2><p>WASD / mũi tên • J đấm • K đá • Space nhảy</p><div class="touch"><div class="dpad"><button data-dir="up" class="touch-dir up" aria-label="Lên">↑</button><button data-dir="left" class="touch-dir left" aria-label="Trái">←</button><button data-dir="down" class="touch-dir down" aria-label="Xuống">↓</button><button data-dir="right" class="touch-dir right" aria-label="Phải">→</button></div><div class="attacks"><button id="btnTouchPunch">ĐẤM</button><button id="btnTouchKick">ĐÁ</button><button id="btnTouchJump">NHẢY</button></div></div><div class="row"><button data-preview="idle" class="preview-btn">Đứng</button><button data-preview="walk" class="preview-btn">Chạy</button><button data-preview="punch" class="preview-btn">Đấm</button><button data-preview="heavyPunch" class="preview-btn">Đấm mạnh</button><button data-preview="kick" class="preview-btn">Đá xoáy</button><button data-preview="jump" class="preview-btn">Nhảy</button><button id="btnResetDummies">Đặt lại bao cát</button></div></div>
 <div class="box" style="margin-top:12px"><h2>Chỉnh ghép &amp; biểu cảm</h2><div class="row"><button id="btnToggleDebug">Chế độ Khung Xương: TẮT</button><button data-expr="smile" class="expr-btn">Cười</button><button data-expr="angry" class="expr-btn">Gắt</button><button data-expr="grin" class="expr-btn">Nhe răng</button><button data-expr="shock" class="expr-btn">Sốc</button></div><label>Tách mảnh <span id="explodeValue">0%</span><input id="explodeSlider" type="range" min="0" max="100" value="0"></label><div class="slider"><label>Kích thước nhân vật<input id="actorScale" type="range" min="55" max="170" value="100"></label><label>Độ cao đầu<input id="headY" type="range" min="-35" max="35" value="0"></label><label>Độ cao thân<input id="bodyY" type="range" min="-35" max="35" value="0"></label></div></div></section>
-<aside class="box"><h2>Nhập tài nguyên</h2><label id="sheetDrop" class="file-drop"><strong>↓ Thả sprite sheet 6×6</strong><small>Kéo một ảnh PNG/JPG/WebP vào đây hoặc chọn tệp</small><input id="sheetFile" type="file" accept="image/png,image/jpeg,image/webp"><span id="sheetName" class="drop-name"></span></label><label id="partsDrop" class="file-drop"><strong>↓ Thả các PNG đã cắt</strong><small>Kéo nhiều ảnh cùng lúc từ một thư mục x1–x4 hoặc chọn tệp</small><input id="partFiles" type="file" multiple accept="image/png"><span id="partsName" class="drop-name"></span></label><p class="note">Hỗ trợ part_r01_c01.png, sprite_001.png … sprite_036.png (chọn một bộ x1–x4), hoặc head.png, body.png, legs.png. Không tự đoán thứ tự tên lạ.</p><label>Xóa nền ở viền ô<select id="bgMode"><option value="none">Giữ nền / dùng PNG alpha</option><option value="white">Nền trắng (thử nghiệm)</option><option value="gray">Nền xám (thử nghiệm)</option></select></label><label id="mapDrop" class="file-drop"><strong>↓ Thả ảnh nền bản đồ</strong><small>Kéo một ảnh nền vào đây hoặc chọn tệp</small><input id="mapFile" type="file" accept="image/png,image/jpeg,image/webp"><span id="mapName" class="drop-name"></span></label><button id="clearFiles">Về mẫu mặc định</button><p id="importStatus" role="status">Chọn sprite sheet để tự cắt 36 ô. Ảnh chỉ đọc tại máy; không tải lên GitHub.</p><div class="grid" id="partsPreview"></div><p class="note">Lưới đồng đều: đầu r1c1/2 và r6c2–5; thân hàng 1–3; chân hàng 4–6. Cần ảnh trong suốt để ghép đẹp; xóa nền tự động có thể không sạch. Nhân vật đổi hướng bằng lật trái/phải; chưa có sprite trước/sau.</p></aside></div>
+<aside class="box"><h2>Nhập tài nguyên</h2><p id="topImportStatus" role="status" aria-live="polite" style="padding:8px;border:1px solid #4b6d84;border-radius:8px;color:#f5ca78">Chọn ảnh hoặc kéo vào vùng bên dưới.</p><label id="sheetDrop" class="file-drop"><strong>↓ Thả sprite sheet 6×6</strong><small>Kéo một ảnh PNG/JPG/WebP vào đây hoặc chọn tệp</small><input id="sheetFile" type="file" accept="image/png,image/jpeg,image/webp"><span id="sheetName" class="drop-name"></span></label><label id="partsDrop" class="file-drop"><strong>↓ Thả các PNG đã cắt</strong><small>Kéo nhiều ảnh cùng lúc từ một thư mục x1–x4 hoặc chọn tệp</small><input id="partFiles" type="file" multiple accept="image/png,image/jpeg,image/webp"><span id="partsName" class="drop-name"></span></label><p class="note">Hỗ trợ part_r01_c01.png, sprite_001.png … sprite_036.png (chọn một bộ x1–x4), hoặc head.png, body.png, legs.png. Tên lạ có thể xếp theo thứ tự số/tên bằng chế độ dưới đây.</p><label>Thứ tự ghép<select id="partOrder"><option value="auto">Theo tên chuẩn (tự nhận)</option><option value="natural">Theo thứ tự tên A–Z / 1–36</option><option value="manual">Chọn ô riêng cho từng ảnh</option></select></label><label>Nhập thư mục PNG (Windows/Chrome)<input id="folderFiles" type="file" webkitdirectory multiple></label><div id="assignPanel" hidden style="border:1px solid #4b6d84;padding:8px;border-radius:8px"><p>Chọn ô đúng của từng mảnh rồi bấm Ghép. R1C1–2: đầu; R1C3–R3C6: thân; R4–R5 và R6C1: chân; R6C2–5: đầu.</p><div id="assignList"></div><button id="applyAssignments" type="button">Ghép các mảnh đã chọn</button></div><label>Xóa nền ở viền ô<select id="bgMode"><option value="none">Giữ nền / dùng PNG alpha</option><option value="white">Nền trắng (thử nghiệm)</option><option value="gray">Nền xám (thử nghiệm)</option></select></label><label id="mapDrop" class="file-drop"><strong>↓ Thả ảnh nền bản đồ</strong><small>Kéo một ảnh nền vào đây hoặc chọn tệp</small><input id="mapFile" type="file" accept="image/png,image/jpeg,image/webp"><span id="mapName" class="drop-name"></span></label><button id="clearFiles">Về mẫu mặc định</button><p id="importStatus" role="status">Chọn sprite sheet để tự cắt 36 ô. Ảnh chỉ đọc tại máy; không tải lên GitHub.</p><div class="grid" id="partsPreview"></div><p class="note">Lưới đồng đều: đầu r1c1/2 và r6c2–5; thân hàng 1–3; chân hàng 4–6. Cần ảnh trong suốt để ghép đẹp; xóa nền tự động có thể không sạch. Nhân vật đổi hướng bằng lật trái/phải; chưa có sprite trước/sau.</p></aside></div>
 <footer><p>Sandbox chơi đơn · Không cần tài khoản · Chưa phải MMO hoặc map có vật lý hoàn chỉnh.</p></footer></main><script>
     // =========================================================================
     // CẤU HÌNH CANVAS & HỆ TỌA ĐỘ 2.5D
@@ -709,10 +709,11 @@
 let parts=[], sheetImage=null, mapImage=null;
 let uploadNonce=0,mapNonce=0;
 const $id=id=>document.getElementById(id);
-function status(s){$id('importStatus').textContent=s;}
+function status(s){$id('importStatus').textContent=s;$id('topImportStatus').textContent=s;}
+function imageFile(f){return !!f&&(/^(image\/(png|jpeg|webp|gif|x-png))$/i.test(f.type||'')||(!f.type||f.type==='application/octet-stream')&&/\.(png|jpe?g|webp|gif)$/i.test(f.name||''));}
 function loadImage(file){
   return new Promise((resolve,reject)=>{
-    if(!file || !/^image\/(png|jpeg|webp|gif)$/.test(file.type)||file.size>20*1024*1024){reject(Error('Chọn PNG, JPG hoặc WebP dưới 20 MB'));return;}
+    if(!imageFile(file)||file.size<=0||file.size>20*1024*1024){reject(Error('Chọn PNG, JPG hoặc WebP dưới 20 MB'));return;}
     const url=URL.createObjectURL(file),im=new Image();
     im.onload=()=>{URL.revokeObjectURL(url);if(im.width>4096||im.height>4096)reject(Error('Ảnh tối đa 4096 px mỗi chiều'));else resolve(im);};
     im.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Không đọc được ảnh'));};im.src=url;
@@ -745,7 +746,7 @@ function renderPartPreview(){
   for(let i=0;i<36;i++){const cell=document.createElement('div');cell.title='Hàng '+(Math.floor(i/6)+1)+' / Cột '+(i%6+1);const p=parts[i];if(p){const c=document.createElement('canvas');c.width=p.width;c.height=p.height;c.getContext('2d').drawImage(p,0,0);cell.append(c);}preview.append(cell);}
 }
 function partSlot(name){
-  const base=name.toLowerCase().replace(/\.png$/,'');
+  const base=name.toLowerCase().replace(/\.(png|jpe?g|webp)$/,'').replace(/[_-]x[1-4]$/,'');
   let m=base.match(/(?:^|[_-])r0?([1-6])[_-]?c0?([1-6])$/);
   if(m)return (+m[1]-1)*6+(+m[2]-1);
   if(/(?:^|[_-])r\d+[_-]?c\d+$/.test(base))return -1;
@@ -764,36 +765,66 @@ function trimPNG(im){
   if(r<0)return null;
   const out=document.createElement('canvas');out.width=r-l+1;out.height=b-t+1;out.getContext('2d').drawImage(c,l,t,out.width,out.height,0,0,out.width,out.height);return out;
 }
-async function importParts(files){
-  if(!files.length)return;
+let pendingAssignments=[];
+function clearAssignments(){pendingAssignments=[];$id('assignPanel').hidden=true;$id('assignList').replaceChildren();}
+function naturalFiles(files){return [...files].sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true,sensitivity:'base'}));}
+function planSlots(files,mode){
+  if(mode==='natural')return {files:naturalFiles(files),slots:files.map((_,i)=>i)};
+  if(mode==='manual')return null;
+  const numeric=files.map(f=>f.name.toLowerCase().replace(/\.(png|jpe?g|webp)$/,'').replace(/[_-]x[1-4]$/,'').match(/(?:^|[_-])(\d{1,3})$/));
+  const zero=numeric.every(Boolean)&&numeric.some(m=>+m[1]===0)&&numeric.every(m=>+m[1]<=35);
+  const slots=files.map((f,i)=>zero?+numeric[i][1]:partSlot(f.name));
+  if(slots.some(i=>i<0)||new Set(slots).size!==slots.length)return null;
+  return {files,slots};
+}
+function showAssignments(files){
+  files=naturalFiles(files);pendingAssignments=files;
+  const list=$id('assignList');list.replaceChildren();$id('assignPanel').hidden=false;
+  const occupied=new Set();
+  const suggested=files.map(f=>{const i=partSlot(f.name);if(i>=0&&!occupied.has(i)){occupied.add(i);return i;}return -1;});
+  const free=Array.from({length:36},(_,i)=>i).filter(i=>!occupied.has(i));
+  for(let j=0;j<files.length;j++){
+    const row=document.createElement('label');row.textContent=files[j].name;row.style.overflowWrap='anywhere';
+    const select=document.createElement('select');select.dataset.assignment=j;
+    for(let i=0;i<36;i++){const opt=document.createElement('option');opt.value=i;opt.textContent='R'+(Math.floor(i/6)+1)+' C'+(i%6+1);select.append(opt);}
+    select.value=suggested[j]>=0?suggested[j]:free.shift();row.append(select);list.append(row);
+  }
+  status('Đã nhận '+files.length+' ảnh. Kiểm tra các ô ở mục gán thủ công rồi bấm Ghép.');
+}
+$id('applyAssignments').onclick=()=>{
+  const files=pendingAssignments.slice(),slots=Array.from($id('assignList').querySelectorAll('select'),el=>+el.value);
+  if(new Set(slots).size!==slots.length){status('Có ô bị trùng. Chọn mỗi ảnh một ô.');return;}
+  importParts(files,slots);
+};
+async function importParts(files,assignedSlots=null){
+  if(!files.length){status('Không thấy ảnh nào. Giải nén ZIP và chọn PNG trực tiếp.');return;}
   const n=++uploadNonce;
   try{
     if(files.length>36)throw Error('Chỉ chọn tối đa 36 PNG, từ một thư mục x1–x4.');
-    const occupied=new Set(),slots=files.map(f=>{
-      if(f.type!=='image/png')throw Error('Chỉ nhận mảnh PNG.');
-      const i=partSlot(f.name);
-      if(i<0)throw Error('Tên chưa nhận diện: '+f.name+'. Đặt tên part_r01_c01.png hoặc sprite_001.png.');
-      if(occupied.has(i))throw Error('Trùng ô '+(i+1)+'. Chỉ nhập một bộ kích thước.');
-      occupied.add(i);return i;
-    });
+    if(files.some(f=>!imageFile(f)||!/\.(png|webp|jpe?g)$/i.test(f.name||'')))throw Error('Có tệp không phải ảnh PNG/JPG/WebP. Giải nén ZIP rồi chọn ảnh.');
+    const plan=assignedSlots?{files,slots:assignedSlots}:planSlots(files,$id('partOrder').value);
+    if(!plan){showAssignments(files);return;}
+    files=plan.files;const slots=plan.slots;
+    if(slots.length!==files.length||slots.some(i=>!Number.isInteger(i)||i<0||i>=36)||new Set(slots).size!==slots.length)throw Error('Ô ghép không hợp lệ hoặc bị trùng.');
+    clearAssignments();
     status('Đang đọc '+files.length+' ảnh PNG…');
     const next=Array(36).fill(null);let pixels=0;
     for(let j=0;j<files.length;j++){
       if(n!==uploadNonce)return;
       const im=await loadImage(files[j]);pixels+=im.width*im.height;
-      if(pixels>16*1024*1024)throw Error('Tổng ảnh quá lớn. Chọn bộ kích thước nhỏ hơn.');
+      if(pixels>64*1024*1024)throw Error('Tổng ảnh quá lớn. Chọn bộ kích thước nhỏ hơn.');
       next[slots[j]]=trimPNG(im);
     }
     if(n!==uploadNonce)return;
     if(!next.some(Boolean))throw Error('Tất cả ảnh đều trống.');
-    sheetImage=null;parts=next;$id('sheetFile').value='';$id('sheetName').textContent='';$id('partsName').textContent=files.length+' tệp PNG';renderPartPreview();
+    sheetImage=null;parts=next;$id('sheetFile').value='';$id('sheetName').textContent='';$id('partsName').textContent=files.length+' tệp ảnh';renderPartPreview();
     status('Đã nhập '+next.filter(Boolean).length+'/36 mảnh PNG. Nếu thiếu ô hoạt ảnh, dùng mảnh cùng loại mặc định.');
   }catch(err){if(n===uploadNonce)status(err.message);}
 }
 async function importSheet(files){
   if(files.length!==1){status('Vùng sprite sheet chỉ nhận một ảnh. Thả nhiều PNG vào ô bên dưới.');return;}
   const n=++uploadNonce;
-  try{const im=await loadImage(files[0]);if(n!==uploadNonce)return;sheetImage=im;$id('partFiles').value='';$id('partsName').textContent='';$id('sheetName').textContent=files[0].name;splitSheet();}catch(err){if(n===uploadNonce)status(err.message);}
+  try{const im=await loadImage(files[0]);if(n!==uploadNonce)return;sheetImage=im;clearAssignments();$id('partFiles').value='';$id('folderFiles').value='';$id('partsName').textContent='';$id('sheetName').textContent=files[0].name;splitSheet();}catch(err){if(n===uploadNonce)status(err.message);}
 }
 async function importMap(files){
   if(files.length!==1){status('Vùng bản đồ chỉ nhận một ảnh.');return;}
@@ -801,16 +832,20 @@ async function importMap(files){
   try{const im=await loadImage(files[0]);if(n!==mapNonce)return;mapImage=im;$id('mapName').textContent=files[0].name;status('Đã nạp nền '+im.width+'×'+im.height+'. Nền chỉ để mô phỏng hình ảnh, chưa có va chạm theo map.');}catch(err){if(n===mapNonce)status(err.message);}
 }
 function bindDrop(zone,input,handler){
-  input.addEventListener('change',e=>{const files=Array.from(e.target.files||[]);if(files.length)handler(files);});
+  input.addEventListener('change',e=>{const files=Array.from(e.target.files||[]);e.target.value='';if(files.length)handler(files);});
   zone.addEventListener('dragover',e=>{e.preventDefault();e.stopPropagation();zone.classList.add('dragover');if(e.dataTransfer)e.dataTransfer.dropEffect='copy';});
   zone.addEventListener('dragleave',e=>{if(!zone.contains(e.relatedTarget))zone.classList.remove('dragover');});
-  zone.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();zone.classList.remove('dragover');const files=Array.from(e.dataTransfer?.files||[]);if(files.length){input.value='';handler(files);}});
+  zone.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();zone.classList.remove('dragover');const files=Array.from(e.dataTransfer?.files||[]);if(files.length){input.value='';handler(files);}else status('Không thấy tệp được kéo vào. Nếu là thư mục, dùng nút Nhập thư mục PNG.');});
 }
 bindDrop($id('sheetDrop'),$id('sheetFile'),importSheet);
 bindDrop($id('partsDrop'),$id('partFiles'),importParts);
+$id('folderFiles').addEventListener('change',e=>{
+  const files=Array.from(e.target.files||[]).filter(f=>/\.(png|jpe?g|webp)$/i.test(f.name));
+  e.target.value='';importParts(files);
+});
 bindDrop($id('mapDrop'),$id('mapFile'),importMap);
 document.addEventListener('dragover',e=>{if(Array.from(e.dataTransfer?.types||[]).includes('Files'))e.preventDefault();});
 document.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length){e.preventDefault();status('Thả ảnh vào một trong ba vùng Nhập tài nguyên.');}});
 $id('bgMode').addEventListener('change',splitSheet);
-$id('clearFiles').onclick=()=>{uploadNonce++;mapNonce++;sheetImage=mapImage=null;parts=[];$id('partsPreview').replaceChildren();$id('sheetFile').value=$id('partFiles').value=$id('mapFile').value='';['sheetName','partsName','mapName'].forEach(id=>$id(id).textContent='');status('Đã về mẫu mặc định.');};
+$id('clearFiles').onclick=()=>{uploadNonce++;mapNonce++;sheetImage=mapImage=null;parts=[];clearAssignments();$id('folderFiles').value='';$id('partsPreview').replaceChildren();$id('sheetFile').value=$id('partFiles').value=$id('mapFile').value='';['sheetName','partsName','mapName'].forEach(id=>$id(id).textContent='');status('Đã về mẫu mặc định.');};
 </script></body></html>
