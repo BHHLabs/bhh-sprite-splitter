@@ -1,0 +1,141 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BHH Ghép Part Nhân Vật</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101622;color:#edf4ff;font:16px/1.5 system-ui,sans-serif}main{max-width:1110px;margin:auto;padding:22px 14px 44px}h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:8px 0}h2{font-size:19px;margin:0 0 8px}a{color:#a6f3d4}p,small{color:#bac9dd}header{margin-bottom:18px;border-bottom:1px solid #34465e}.tag{color:#a6f3d4;letter-spacing:.13em;font:700 13px monospace}.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}.box{border:1px solid #3a4d64;background:#192334;padding:14px;border-radius:14px;min-width:0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.grid>*{min-width:0}button,input,select,textarea{font:inherit}button,select,input:not([type=file]),textarea{background:#111b29;color:#edf4ff;border:1px solid #576982;border-radius:7px;padding:7px 9px}button{cursor:pointer}button[aria-pressed=true],button.primary{background:#aff1d6;color:#11241e;border-color:#aff1d6;font-weight:700}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #8cffdc;outline-offset:2px}input[type=file],input[type=number],select,textarea{width:100%;display:block}label{display:block}.stage{width:100%;aspect-ratio:1;background:repeating-conic-gradient(#26364a 0% 25%,#202d3f 0% 50%) 0 0/20px 20px;position:relative;overflow:hidden;touch-action:none;border-radius:9px}.guide{position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(50% - .5px),#acc6d982 50%,transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#acc6d982 50%,transparent calc(50% + .5px));pointer-events:none}.part{position:absolute;border-radius:0;padding:0;border:0;background:transparent;cursor:grab;touch-action:none;min-width:0;min-height:0}.part[aria-pressed=true]{background:transparent;outline:1px dashed #ffdf78}.part img{display:block;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}.slot{border-top:1px solid #394b61;margin-top:12px;padding-top:10px}.drop{border:1px dashed #6f8dab;padding:7px;border-radius:8px;overflow:hidden}.drop.over{background:#245744}.warn{color:#ffd4a2}.status{min-height:1.6em}.frame{flex:1;min-width:108px}@media(max-width:720px){.layout{grid-template-columns:1fr}}
+</style>
+<main>
+<header><a href="./">← Tách ảnh sprite</a><div class="tag">BHHLABS / GAME ASSETS</div><h1>Ghép part nhân vật</h1><p>Ghép đầu, thân và chân từ ảnh rời, rồi kéo để căn từng tư thế. Mọi ảnh nằm trên thiết bị.</p></header>
+<div class="layout"><section class="box"><h2>Sân ghép</h2>
+<div class="row"><label class="frame">Tư thế<select id="frames"></select></label><button id="nextprev" type="button">← Trước</button><button id="next" type="button">Sau →</button><button id="play">Chạy thử</button></div>
+<div id="stage" class="stage" aria-label="Sân ghép nhân vật"><div class="guide" id="guide"></div></div>
+<div class="row" id="parts"><button data-part="head">Đầu</button><button data-part="body">Thân</button><button data-part="leg">Chân</button></div>
+<div class="grid"><label>Vị trí X<input id="x" type="number" min="-256" max="256"></label><label>Vị trí Y<input id="y" type="number" min="-256" max="256"></label><label>Zoom khung<select id="zoom"><option value="1">100%</option><option value="2">200%</option><option value="4">400%</option></select></label></div>
+<small>Kéo trực tiếp trên sân hoặc dùng phím mũi tên. Giữ Shift để dịch 5 px.</small>
+</section><section class="box"><h2>Ảnh theo tư thế</h2>
+<div class="row"><button id="demo">Mở mẫu tự vẽ</button><button id="copy">Nhân tư thế</button><button id="new">Thêm tư thế trống</button></div>
+<small>Sửa ảnh, mã ID và lớp trước/sau cho từng tư thế. Chọn ảnh riêng ở mỗi ô.</small>
+<div id="slots"></div>
+<div class="row"><button id="export" class="primary">Tải ZIP PNG + JSON</button><button id="json">Tải JSON</button><button id="save">Lưu dự án</button></div>
+<label>Mở dự án đã lưu (.json)<input id="import" type="file" accept=".json,application/json"></label>
+<p class="status" id="status" role="status"></p>
+<small>JSON ghi ID và tọa độ căn ở x4; PNG có đủ x4, x3, x2, x1 và ảnh ghép từng tư thế ở x4. Chưa xác nhận nhập thẳng vào mọi client NRO.</small>
+</section></div></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), order=["leg","body","head"], label={leg:"Chân",body:"Thân",head:"Đầu"}, side=256, levels=[["x4",1],["x3",.75],["x2",.5],["x1",.25]];
+const pos={head:[97,36],body:[76,84],leg:[96,145]};
+const fresh=()=>Object.fromEntries(order.map((k,i)=>[k,{id:1001+i,x:pos[k][0]-128,y:pos[k][1]-128,z:i,asset:null}]));
+let frames=[fresh()], current=0, selected="head", timer=0, active=null, busy=false;
+function status(t,err=false){$("status").textContent=t;$("status").classList.toggle("warn",err)}
+function choose(k){selected=k;syncPos()}
+function syncPos(){const a=frames[current][selected];$("x").value=a.x;$("y").value=a.y;document.querySelectorAll("[data-part]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.part===selected)))}
+function clamp(n,a,b){return Math.min(b,Math.max(a,n))}
+function updateStage(){
+ const z=Number($("zoom").value);
+ for(const k of order){
+ const a=frames[current][k],n=$("stage-"+k);n.hidden=!a.asset;
+ n.style.left=(50+a.x*z*100/side)+"%";n.style.top=(50+a.y*z*100/side)+"%";
+ n.style.width=(a.asset?.w??0)*z*100/side+"%";n.style.height=(a.asset?.h??0)*z*100/side+"%";
+ n.style.zIndex=a.z+1;n.setAttribute("aria-pressed",String(k===selected));
+ const im=n.firstChild;if(a.asset&&im.getAttribute("src")!==a.asset.url)im.src=a.asset.url;
+ if(!a.asset)im.removeAttribute("src");
+ }syncPos();
+}
+function frameList(){const list=$("frames");list.replaceChildren(...frames.map((_,i)=>new Option("Tư thế "+(i+1),i)));list.value=current}
+function step(n){current=(current+n+frames.length)%frames.length;frameList();updateStage();showSlots()}
+function stop(){clearInterval(timer);timer=0;$("play").textContent="Chạy thử"}
+function coord(d){return clamp(Math.round(Number(d)||0),-256,256)}
+function move(k,x,y){const a=frames[current][k];a.x=coord(x);a.y=coord(y);updateStage()}
+async function decode(url){const im=new Image();im.src=url;await im.decode();if(im.width>512||im.height>512)throw Error("Mỗi part tối đa 512 × 512 px.");return {url,w:im.width,h:im.height}}
+function canvas(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;return c}
+async function fileAsset(f){
+ if(!f)return null;if(!["image/png","image/webp","image/jpeg"].includes(f.type)||f.size>2000000)throw Error("Chọn PNG, JPG hoặc WebP dưới 2 MB.");
+ const b=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+ const a=await decode(b), im=new Image();im.src=a.url;await im.decode();const c=canvas(a.w,a.h);c.getContext("2d").drawImage(im,0,0);a.url=c.toDataURL("image/png");return a;
+}
+function input(type,value,min,max,fn){const n=document.createElement("input");n.type=type;n.value=value;if(min!=null)n.min=min;if(max!=null)n.max=max;n.onchange=()=>fn(n);return n}
+function labeled(text,node){const l=document.createElement("label");l.append(text,node);return l}
+function showSlots(){
+ const slots=$("slots");slots.replaceChildren();
+ for(const k of [...order].reverse()){
+ const a=frames[current][k],section=document.createElement("section");section.className="slot";
+ const fields=document.createElement("div");fields.className="grid";
+ const id=input("number",a.id,0,999999999,n=>{if(Number.isSafeInteger(n.valueAsNumber)&&n.valueAsNumber>=0&&n.valueAsNumber<=999999999)a.id=n.valueAsNumber;else n.value=a.id});
+ const layer=input("number",a.z,0,99,n=>{a.z=clamp(Math.round(n.valueAsNumber||0),0,99);n.value=a.z;updateStage()});
+ const del=document.createElement("button");del.textContent="Bỏ ảnh";del.disabled=!a.asset;del.onclick=()=>{a.asset=null;updateStage();showSlots()};
+ fields.append(labeled("ID",id),labeled("Lớp",layer),del);
+ const f=document.createElement("input");f.type="file";f.accept="image/png,image/jpeg,image/webp";const drop=labeled(label[k]+(a.asset?" ✓":""),f);drop.className="drop";
+ async function read(file){if(!file||busy)return;stop();try{a.asset=await fileAsset(file);if(/^\d{1,9}\./.test(file.name))a.id=parseInt(file.name,10);choose(k);showSlots();updateStage();status(label[k]+" đã nạp.")}catch(e){status(e.message||"Không đọc được ảnh.",true)}}
+ f.onchange=()=>read(f.files[0]);drop.ondragover=e=>{e.preventDefault();drop.classList.add("over")};drop.ondragleave=()=>drop.classList.remove("over");drop.ondrop=e=>{e.preventDefault();drop.classList.remove("over");read(e.dataTransfer.files[0])};section.append(drop,fields);slots.append(section);
+ }
+}
+for(const k of order){
+ const n=document.createElement("button");n.id="stage-"+k;n.className="part";n.setAttribute("aria-label",label[k]);n.append(new Image());$("stage").append(n);
+ n.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;stop();choose(k);const a=frames[current][k],d=$("stage").getBoundingClientRect();active={id:e.pointerId,k,x:e.clientX,y:e.clientY,a:a.x,b:a.y,m:side/(d.width*Number($("zoom").value))};n.setPointerCapture(e.pointerId);updateStage()};
+ n.onpointermove=e=>{if(active?.id===e.pointerId){const d=active;move(d.k,d.a+(e.clientX-d.x)*d.m,d.b+(e.clientY-d.y)*d.m)}};
+ n.onlostpointercapture=()=>{active=null};n.onpointercancel=()=>{active=null};
+ n.onkeydown=e=>{const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!delta)return;e.preventDefault();choose(k);const a=frames[current][k],m=e.shiftKey?5:1;move(k,a.x+delta[0]*m,a.y+delta[1]*m)};
+}
+document.querySelectorAll("#parts button").forEach(b=>b.onclick=()=>{choose(b.dataset.part);updateStage()});
+$("x").onchange=()=>move(selected,$("x").value,$("y").value);$("y").onchange=$("x").onchange;$("zoom").onchange=updateStage;
+$("frames").onchange=()=>{stop();current=Number($("frames").value);step(0)};
+$("nextprev").onclick=()=>{stop();step(-1)};$("next").onclick=()=>{stop();step(1)};
+$("play").onclick=()=>{if(timer){stop();return}if(frames.length<2)return status("Cần ít nhất hai tư thế để chạy thử.");$("play").textContent="Dừng";timer=setInterval(()=>step(1),180)};
+function add(copy){stop();if(frames.length>=33)return status("Tối đa 33 tư thế.",true);const f=copy?Object.fromEntries(order.map(k=>[k,{...frames[current][k]}])):fresh();frames.splice(current+1,0,f);step(1)}
+$("copy").onclick=()=>add(true);$("new").onclick=()=>add(false);
+function demoPart(k){
+ const c=canvas(k==="head"?62:k==="body"?104:65,k==="head"?62:k==="body"?65:55),g=c.getContext("2d"),w=c.width,h=c.height;
+ g.fillStyle="#10263b";g.beginPath();g.roundRect(0,0,w,h,15);g.fill();g.fillStyle={head:"#f7bc6d",body:"#69ddad",leg:"#7ca9fc"}[k];g.beginPath();g.roundRect(4,4,w-8,h-8,12);g.fill();g.fillStyle="#10263b";
+ if(k==="head"){g.fillRect(14,27,8,11);g.fillRect(40,27,8,11);g.fillRect(25,46,13,4)}else if(k==="leg"){g.fillRect(30,22,5,33)}else{g.fillRect(46,22,12,12)}
+ return {url:c.toDataURL(),w,h};
+}
+$("demo").onclick=()=>{stop();if(frames.some(f=>order.some(k=>f[k].asset))&&!confirm("Thay dự án đang mở bằng mẫu?"))return;const f=fresh();for(const k of order)f[k].asset=demoPart(k);const f2=Object.fromEntries(order.map(k=>[k,{...f[k]}]));f2.leg.x+=8;f2.head.y-=5;frames=[f,f2];current=0;step(0);status("Đã nạp hai tư thế mẫu.")};
+function fields(project=false){return {format:project?"bhh-part-project-v1":"bhh-part-layout-v1",unit:"px-x4",origin:{x:128,y:128},frames:frames.map(f=>Object.fromEntries(order.map(k=>{const {asset,x,y,id,z}=f[k];return [k,{id,dx:x,dy:y,z,image:asset?"parts/"+id+".png":null,...(project?{data:asset?.url??null}:{})}]})))}}
+function download(b,name){const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
+function jsonBlob(o){return new Blob([JSON.stringify(o,null,2)],{type:"application/json"})}
+$("json").onclick=()=>download(jsonBlob(fields()),"bhh-part-layout.json");
+$("save").onclick=()=>download(jsonBlob(fields(true)),"bhh-part-project.json");
+$("import").onchange=async e=>{
+ const f=e.target.files[0];if(!f||busy)return;stop();try{
+ if(f.size>45e6)throw Error("Dự án quá 45 MB.");const p=JSON.parse(await f.text());if(p.format!=="bhh-part-project-v1"||!Array.isArray(p.frames)||p.frames.length<1||p.frames.length>33)throw Error("Đây không phải tệp dự án BHH Part.");
+ const out=[];for(const row of p.frames){const n=fresh();for(const k of order){const a=row[k];if(!a||!Number.isSafeInteger(a.id)||a.id<0||a.id>999999999||![a.dx,a.dy,a.z].every(Number.isSafeInteger)||Math.abs(a.dx)>256||Math.abs(a.dy)>256||a.z<0||a.z>99)throw Error("Có tư thế không hợp lệ.");const d=a.data;if(d!==null&&(typeof d!=="string"||!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(d)))throw Error("Ảnh dự án phải là PNG nhúng.");n[k]={id:a.id,x:a.dx,y:a.dy,z:a.z,asset:d?await decode(d):null}}out.push(n)}
+ if(frames.some(f=>order.some(k=>f[k].asset))&&!confirm("Thay dự án đang mở?"))return;
+ frames=out;current=0;step(0);status("Đã mở "+frames.length+" tư thế.");
+ }catch(err){status(err.message||"Không mở được dự án.",true)}finally{e.target.value=""}
+};
+function collect(fs){
+ const m=new Map();
+ for(const f of fs)for(const k of order){const a=f[k];if(a.asset){if(m.has(a.id)&&m.get(a.id).url!==a.asset.url)throw Error("ID "+a.id+" đang dùng cho hai ảnh khác nhau. Đổi ID trước khi xuất.");m.set(a.id,a.asset)}}
+ return m;
+}
+async function pngBytes(a,f){const im=new Image();im.src=a.url;await im.decode();const c=canvas(Math.max(1,Math.round(a.w*f)),Math.max(1,Math.round(a.h*f)));const g=c.getContext("2d");g.imageSmoothingEnabled=false;g.drawImage(im,0,0,c.width,c.height);const blob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error("Không tạo được PNG.")),"image/png"));return new Uint8Array(await blob.arrayBuffer())}
+$("export").onclick=async()=>{
+ if(busy)return;stop();busy=true;const b=$("export");b.disabled=true;
+ try{const assets=collect(frames);if(!assets.size)throw Error("Chưa có ảnh part.");const layout=JSON.stringify(fields(),null,2), e=[["bhh-part-layout.json",new TextEncoder().encode(layout)]];
+ for(const [id,a] of assets){status("Đang xuất ID "+id+"…");for(const [dir,scale] of levels)e.push([dir+"/parts/"+id+".png",await pngBytes(a,scale)])}
+ const decoded=new Map();for(const [id,a] of assets){const im=new Image();im.src=a.url;await im.decode();decoded.set(id,im)}
+ for(let i=0;i<frames.length;i++){
+  const f=frames[i], parts=order.map(k=>f[k]).filter(a=>a.asset).sort((a,b)=>a.z-b.z);
+  if(!parts.length)continue;
+  const c=canvas(side,side),g=c.getContext("2d");g.imageSmoothingEnabled=false;
+  for(const a of parts)g.drawImage(decoded.get(a.id),128+a.x,128+a.y);
+  const blob=await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error("Không tạo được ảnh tư thế.")),"image/png"));
+  e.push(["frames-x4/"+String(i+1).padStart(3,"0")+".png",new Uint8Array(await blob.arrayBuffer())]);
+ }
+ download(zipStore(e),"BHH-Part-Character.zip");status("Đã xuất "+assets.size+" ảnh × 4 cỡ, ảnh tư thế và JSON.");
+ }catch(e){status(e.message,true)}finally{busy=false;b.disabled=false}
+};
+step(0);
+const crcTable=Uint32Array.from({length:256},(_,a)=>{for(let i=0;i<8;i++)a=(a>>>1)^((a&1)?0xedb88320:0);return a>>>0});
+function crc(bytes){let c=0xffffffff;for(const b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return(c^0xffffffff)>>>0}
+function zipStore(entries){
+ const head=[],dir=[];let offset=0,ds=0;
+ function h(n,values){const a=new Uint8Array(n),d=new DataView(a.buffer);for(const [i,k,v] of values)k===2?d.setUint16(i,v,true):d.setUint32(i,v,true);return a}
+ for(const [path,bytes] of entries){
+ const n=new TextEncoder().encode(path),len=bytes.length,c=crc(bytes);
+ head.push(h(30,[[0,4,0x04034b50],[4,2,20],[12,2,33],[14,4,c],[18,4,len],[22,4,len],[26,2,n.length]]),n,bytes);
+ dir.push(h(46,[[0,4,0x02014b50],[4,2,20],[6,2,20],[14,2,33],[16,4,c],[20,4,len],[24,4,len],[28,2,n.length],[42,4,offset]]),n);
+ offset+=30+n.length+len;ds+=46+n.length;
+ }
+ return new Blob([...head,...dir,h(22,[[0,4,0x06054b50],[8,2,entries.length],[10,2,entries.length],[12,4,ds],[16,4,offset]])],{type:"application/zip"});
+}
+</script></html>
