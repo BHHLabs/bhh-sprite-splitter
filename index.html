@@ -1,8 +1,10 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BHH Tách Sprite</title>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BHH Sprite Studio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101622;color:#edf4ff;font:16px/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:24px 16px 48px}header{border-bottom:1px solid #394960;margin-bottom:20px}h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:.25em 0}.badge{color:#96f1cd;font:700 13px monospace;letter-spacing:.13em}.muted,small{color:#b9c7db}.layout{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:16px}.panel{background:#192334;border:1px solid #38485e;border-radius:14px;padding:16px;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}label{display:block}input[type=number],input[type=text],input[type=file]{display:block;width:100%;padding:8px;margin:3px 0 8px;background:#111b29;color:#fff;border:1px solid #576982;border-radius:7px;font:inherit}input::file-selector-button,button{background:#25364c;color:#fff;border:1px solid #576982;padding:8px 10px;border-radius:7px;font:inherit;cursor:pointer}button.primary{width:100%;background:#aff1d6;color:#11241e;border-color:#aff1d6;font-weight:750}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:2px solid #8cffdc;outline-offset:2px}summary{cursor:pointer;margin:9px 0}.preview{display:block;width:100%;height:auto;max-height:650px;object-fit:contain;background:repeating-conic-gradient(#263347 0% 25%,#1a2638 0% 50%) 0 0/18px 18px;border-radius:8px}.chips{color:#aff1d6;font:14px monospace;margin:12px 0}.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}.files button{font-size:13px}.files canvas{width:100%;height:84px;object-fit:contain;display:block;background:repeating-conic-gradient(#39495d 0% 25%,#202f43 0% 50%) 0 0/14px 14px;margin-bottom:6px}.err{color:#ffc0a6}[hidden]{display:none!important}@media(max-width:700px){.layout{grid-template-columns:1fr}}
-.drop{border:1px dashed #6f8dab;border-radius:10px;padding:12px;margin-bottom:12px;display:block}.drop.active{background:#233b39;border-color:#96f1cd}.drop small{display:block;margin-top:4px}.preview{max-height:none;touch-action:none}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}.bar small{flex:1;min-width:160px}.preview[hidden]+.bar{display:none}a{color:#aff1d6}button[aria-pressed=true]{background:#aff1d6;color:#11241e;border-color:#aff1d6;font-weight:700}.bar[hidden]{display:none!important}</style><main>
-<header><div class="badge">BHHLABS / GAME ASSETS</div><h1>Tách ảnh sprite</h1><p class="muted">Chọn ảnh, canh lưới rồi tải PNG theo bốn kích thước. Ảnh chỉ xử lý trên thiết bị, không tải lên mạng.</p><p><a href="./part-character.html">Ghép part nhân vật →</a></p></header>
+.drop{border:1px dashed #6f8dab;border-radius:10px;padding:12px;margin-bottom:12px;display:block}.drop.active{background:#233b39;border-color:#96f1cd}.drop small{display:block;margin-top:4px}.preview{max-height:none;touch-action:none}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}.bar small{flex:1;min-width:160px}.preview[hidden]+.bar{display:none}a{color:#aff1d6}button[aria-pressed=true]{background:#aff1d6;color:#11241e;border-color:#aff1d6;font-weight:700}.bar[hidden]{display:none!important}</style><style>
+.studio-nav{position:sticky;top:0;z-index:20;background:#101d2def;border-bottom:1px solid #34465c;backdrop-filter:blur(10px)}.studio-inner{max-width:1200px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 16px;flex-wrap:wrap}.studio-brand{display:flex;flex-direction:column;min-width:120px;line-height:1.15}.studio-brand span{font:700 10px monospace;color:#a6f1d0;letter-spacing:.15em}.studio-brand strong{font-size:18px;color:#edf4ff}.studio-tabs{flex:1;display:flex;gap:6px;min-width:0}.studio-tabs button{flex:1;white-space:nowrap;font-size:14px;font-weight:600;min-height:44px}.studio-tabs button[aria-selected=true]{background:#a6f1d0;color:#10251f;border-color:#a6f1d0}.studio-frame{display:block;width:100%;border:0;min-height:520px}.studio-panel{max-width:1200px;margin:auto;min-width:0}.studio-transfer{padding:14px;margin:12px 14px 0;background:#192334;border:1px solid #38485e;border-radius:12px}.studio-transfer h2{font-size:16px;margin:0 0 6px}.studio-transfer p{margin:5px 0}.studio-pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:8px}.studio-pick select{background:#111b29;color:#fff;border:1px solid #576982;border-radius:7px;padding:9px;width:100%;font:inherit}.studio-pick canvas{width:70px;height:70px;object-fit:contain;background:#263347;border-radius:8px}.studio-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.studio-actions button{flex:1}.studio-badge{font-size:13px;color:#96f1cd}.studio-panel[hidden],main[hidden]{display:none!important}@media(max-width:700px){.studio-inner{gap:8px;padding:8px 10px}.studio-brand{flex:1}.studio-inner>small{font-size:11px}.studio-tabs{flex:0 0 100%;gap:4px}.studio-tabs button{font-size:12px;padding:9px 4px}.studio-transfer{margin:8px 10px 0}.studio-pick{grid-template-columns:1fr}.studio-frame{min-height:520px}}
+</style><nav class="studio-nav" aria-label="Công cụ BHH"><div class="studio-inner"><div class="studio-brand"><span>BHHLABS</span><strong>Sprite Studio</strong></div><div class="studio-tabs" role="tablist" aria-label="Công cụ"><button role="tab" id="tab-cut" aria-selected="true" aria-controls="cut-panel" data-tool="cut">01 Tách sprite</button><button role="tab" id="tab-part" aria-selected="false" aria-controls="part-panel" data-tool="part" tabindex="-1">02 Ghép part</button><button role="tab" id="tab-lab" aria-selected="false" aria-controls="lab-panel" data-tool="lab" tabindex="-1">03 Chuyển động</button></div><small>Ảnh chỉ lưu trong phiên này</small></div></nav><main id="cut-panel" role="tabpanel" aria-labelledby="tab-cut">
+<header><div class="badge">BHHLABS / GAME ASSETS</div><h1>Tách ảnh sprite</h1><p class="muted">Chọn ảnh, canh lưới rồi tải PNG theo bốn kích thước. Ảnh chỉ xử lý trên thiết bị, không tải lên mạng.</p><p class="studio-badge">BHH Sprite Studio · 3 công cụ trong một trang</p></header>
 <div class="layout"><section class="panel"><div id="drop" class="drop"><label>1. Kéo thả ảnh vào đây hoặc chọn ảnh<input id="file" type="file" accept="image/*"></label><small>PNG giữ được nền trong suốt. Có thể dùng JPG hoặc WebP.</small></div>
 <div class="grid"><label>Số cột<input id="cols" type="number" min="1" max="32" value="6"></label><label>Số hàng<input id="rows" type="number" min="1" max="32" value="6"></label></div>
 <label>Tên tệp xuất<input id="prefix" type="text" maxlength="45" placeholder="luffy" value="luffy"></label>
@@ -10,9 +12,9 @@
 <label>Lề trái<input id="left" type="number" min="0" value="0"></label><label>Lề phải<input id="right" type="number" min="0" value="0"></label><label>Lề trên<input id="top" type="number" min="0" value="0"></label><label>Lề dưới<input id="bottom" type="number" min="0" value="0"></label><label>Khe ngang<input id="gx" type="number" min="0" value="0"></label><label>Khe dọc<input id="gy" type="number" min="0" value="0"></label></div><label>Vạch dọc tùy chỉnh (tọa độ X)<input id="xlines" type="text" placeholder="267, 533, 800, 1067, 1333"></label><label>Vạch ngang tùy chỉnh (tọa độ Y)<input id="ylines" type="text" placeholder="267, 533, 800, 1067, 1333"></label><small>Tọa độ là điểm bắt đầu ô kế tiếp. Bỏ trống một chiều để chia đều chiều đó. Lề và khe vẫn được giữ.</small></details>
 <label><input id="skip" type="checkbox" checked> Bỏ ô hoàn toàn trong suốt</label><label><input id="clear" type="checkbox"> Xóa nền trắng sát mép ô</label><small>Mặc định giữ ảnh gốc. Bật nếu nền trắng thật; kiểm tra lại phần tóc, áo trắng chạm mép.</small>
 <div class="chips">x4 100% · x3 75% · x2 50% · x1 25%</div>
-<button id="zip" class="primary" disabled>2. Tải ZIP cả 4 mức</button>
+<button id="zip" class="primary" disabled>2. Tải ZIP cả 4 mức</button><div class="studio-actions"><button type="button" id="sendPart">→ Ghép part</button><button type="button" id="sendLab">→ Thử chuyển động</button></div><small>Chuyển các ô đã cắt trực tiếp, không cần tải ZIP rồi nhập lại.</small>
 <p id="status" role="status" class="muted">Chưa chọn ảnh.</p></section>
-<section class="panel"><h2 style="margin:0 0 8px">Xem trước lưới cắt</h2><p class="muted" id="empty">Ảnh sẽ hiện ở đây. Chỉnh số cột và hàng theo ảnh thật.</p><div class="row bar" id="modes" hidden><button type="button" id="gridMode" aria-pressed="true">Lưới cắt</button><button type="button" id="regionMode" aria-pressed="false">Khoanh vùng</button></div><canvas class="preview" id="preview" aria-label="Ảnh xem trước với vạch cắt kéo được" hidden></canvas><div class="bar" id="gridTools"><small>Giữ và kéo vạch xanh hoặc chấm vàng để canh ảnh. Cuộn trang ở mép ngoài ảnh.</small><button id="resetGrid" type="button">Chia đều lại</button></div><div class="bar" id="regionTools" hidden><button type="button" id="cutRegion" disabled>Cắt vùng</button><button type="button" id="undoRegion" disabled>Bỏ vùng cuối</button><small id="regionInfo" aria-live="polite">Kéo để khoanh. Kéo giữa để dời, kéo chấm vàng để đổi cỡ.</small></div><p class="muted" id="note" hidden>Bấm vào từng ô bên dưới để tải riêng ảnh PNG x4.</p><div id="tiles" class="files"></div></section></div></main>
+<section class="panel"><h2 style="margin:0 0 8px">Xem trước lưới cắt</h2><p class="muted" id="empty">Ảnh sẽ hiện ở đây. Chỉnh số cột và hàng theo ảnh thật.</p><div class="row bar" id="modes" hidden><button type="button" id="gridMode" aria-pressed="true">Lưới cắt</button><button type="button" id="regionMode" aria-pressed="false">Khoanh vùng</button></div><canvas class="preview" id="preview" aria-label="Ảnh xem trước với vạch cắt kéo được" hidden></canvas><div class="bar" id="gridTools"><small>Giữ và kéo vạch xanh hoặc chấm vàng để canh ảnh. Cuộn trang ở mép ngoài ảnh.</small><button id="resetGrid" type="button">Chia đều lại</button></div><div class="bar" id="regionTools" hidden><button type="button" id="cutRegion" disabled>Cắt vùng</button><button type="button" id="undoRegion" disabled>Bỏ vùng cuối</button><small id="regionInfo" aria-live="polite">Kéo để khoanh. Kéo giữa để dời, kéo chấm vàng để đổi cỡ.</small></div><p class="muted" id="note" hidden>Bấm vào từng ô bên dưới để tải riêng ảnh PNG x4.</p><div id="tiles" class="files"></div></section></div></main><section id="part-panel" class="studio-panel" role="tabpanel" aria-labelledby="tab-part" hidden><div class="studio-transfer" id="partBank"><h2>Kho mảnh đã cắt</h2><p class="muted" id="bankStatus">Chưa có mảnh. Qua Tách sprite rồi bấm Ghép part, hoặc nhập trực tiếp bên dưới.</p><div id="bankFields" hidden><div class="studio-pick"><label>Chọn mảnh<select id="bankSelect"></select></label><canvas id="bankPreview" width="80" height="80" aria-label="Xem mảnh đã chọn"></canvas></div><div class="studio-actions"><button data-assign="0">Gắn vào đầu</button><button data-assign="1">Gắn vào thân</button><button data-assign="2">Gắn vào chân</button></div><small>Gắn vào tư thế đang chọn. Nếu đã có ảnh ở ô đó, ảnh sẽ được thay khi anh bấm.</small></div><p id="bankResult" role="status" class="studio-badge"></p></div><iframe class="studio-frame" id="partFrame" title="Ghép part nhân vật" data-src="./part-character.html" loading="eager"></iframe></section><section id="lab-panel" class="studio-panel" role="tabpanel" aria-labelledby="tab-lab" hidden><iframe class="studio-frame" id="labFrame" title="Mô phỏng 2.5D" data-src="./2-5d.html?v=6" loading="eager"></iframe></section>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), scale=[["x4",1],["x3",.75],["x2",.5],["x1",.25]];
@@ -256,4 +258,67 @@ $("zip").onclick=async()=>{
  }catch(e){status("Chưa xuất được: "+e.message,true)}
  finally{busy=false;controls.forEach(e=>e.disabled=false);if(mode==="region")syncRegion()}
 };
+
+/* Integrated workspace; images remain in memory, never sent to a server. */
+const studioFrames={part:$("partFrame"),lab:$("labFrame")},studioReady={},studioObservers={};let studioBank=[],studioSending=false,activeTool="cut";
+function fitStudio(key){const f=studioFrames[key];if(!f||f.closest("section").hidden)return;try{const m=f.contentDocument.querySelector("main");if(m)f.style.height=Math.max(520,Math.ceil(m.getBoundingClientRect().height+4))+"px"}catch{}}
+function ensureStudio(key){
+ const f=studioFrames[key];if(studioReady[key])return studioReady[key];
+ studioReady[key]=new Promise((resolve,reject)=>{
+  const timeout=setTimeout(()=>{delete studioReady[key];reject(Error("Không mở được công cụ. Thử lại."))},15000);
+  f.addEventListener("load",()=>{clearTimeout(timeout);try{
+   const d=f.contentDocument;if(!d.querySelector("main"))throw Error("Không nạp được công cụ.");
+   if(key==="part"){const a=d.querySelector('header a[href="./"]');if(a){a.onclick=e=>{e.preventDefault();switchStudio("cut")}}}
+   const observer=new ResizeObserver(()=>fitStudio(key));observer.observe(d.querySelector("main"));studioObservers[key]=observer;fitStudio(key);resolve(f);
+  }catch(e){delete studioReady[key];reject(e)}},{once:true});
+  f.src=f.dataset.src;
+ });
+ return studioReady[key];
+}
+async function switchStudio(key,{scroll=true}={}){
+ if(!["cut","part","lab"].includes(key))return;
+ activeTool=key;for(const name of ["cut","part","lab"]){const selected=name===key,t=$("tab-"+name);t.setAttribute("aria-selected",String(selected));t.tabIndex=selected?0:-1;$(name+"-panel").hidden=!selected}
+ if(scroll)window.scrollTo({top:0,behavior:"instant"});
+ if(key!=="cut"){try{await ensureStudio(key);fitStudio(key)}catch(e){status(e.message,true);$("bankResult").textContent=e.message;switchStudio("cut")}}
+ else if(source&&!busy)draw();
+}
+document.querySelectorAll(".studio-tabs button").forEach(b=>{b.onclick=()=>switchStudio(b.dataset.tool);b.onkeydown=e=>{const keys=["cut","part","lab"],n=keys.indexOf(b.dataset.tool);if(e.key==="ArrowRight"||e.key==="ArrowLeft"||e.key==="Home"||e.key==="End"){e.preventDefault();const k=keys[e.key==="Home"?0:e.key==="End"?2:(n+(e.key==="ArrowRight"?1:2))%3];switchStudio(k);$("tab-"+k).focus()}}});
+window.addEventListener("resize",()=>fitStudio(activeTool));
+function trimStudio(c){const ctx=c.getContext("2d",{willReadFrequently:true}),d=ctx.getImageData(0,0,c.width,c.height).data;let l=c.width,t=c.height,r=-1,b=-1;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){if(d[(y*c.width+x)*4+3]>0){l=Math.min(l,x);t=Math.min(t,y);r=Math.max(r,x);b=Math.max(b,y)}}if(r<0)return null;const out=make(r-l+1,b-t+1);out.getContext("2d").drawImage(c,l,t,out.width,out.height,0,0,out.width,out.height);return out}
+function bankPreview(){const j=Number($("bankSelect").value),p=studioBank[j],c=$("bankPreview"),g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);if(p){const im=p.preview,ratio=Math.min(c.width/im.width,c.height/im.height);g.drawImage(im,(c.width-im.width*ratio)/2,(c.height-im.height*ratio)/2,im.width*ratio,im.height*ratio)}}
+$("bankSelect").onchange=bankPreview;
+function showBank(){const s=$("bankSelect");s.replaceChildren(...studioBank.map((x,j)=>new Option(x.file.name,j)));$("bankFields").hidden=!studioBank.length;$("bankStatus").textContent=studioBank.length+" mảnh x4 · Chọn ảnh rồi gắn vào tư thế.";bankPreview()}
+async function collectStudioParts(target){
+ if(studioSending||busy)return;
+ if(!source||!cells.length||$("zip").disabled){status("Chọn ảnh và cắt xong trước khi chuyển.",true);return}
+ if(target==="lab"&&cells.length>36){status("Mô phỏng nhận tối đa 36 ô. Giảm số ô hoặc dùng Ghép part.",true);return}
+ const grid=mode==="grid"&&number("cols")===6&&number("rows")<=6,remove=$("clear").checked,rects=cells.map(x=>[...x]),revision=loadId;
+ if(target==="lab"&&!grid&&mode==="grid"&&!confirm("Lưới không phải 6 cột. Anh sẽ phải gán từng ô trong Lab. Tiếp tục?"))return;
+ studioSending=true;const buttons=[$("sendPart"),$("sendLab")];buttons.forEach(b=>b.disabled=true);
+ try{
+  const list=[];for(let j=0;j<rects.length;j++){if(revision!==loadId)throw Error("Ảnh đã thay đổi. Chuyển lại sau khi cắt.");const c=crop(rects[j],remove),trim=trimStudio(c);if(!trim)continue;
+   const file=new File([await png(trim)],String(j+1)+".png",{type:"image/png"});list.push({file,preview:trim,slot:j});c.width=0;c.height=0;
+  }
+  if(revision!==loadId)throw Error("Ảnh đã thay đổi. Chuyển lại sau khi cắt.");
+  if(!list.length)throw Error("Không có mảnh ảnh.");
+  studioBank=list;showBank();
+  if(target==="part"){await switchStudio("part");$("bankResult").textContent="Đã nạp kho mảnh. Chọn và gắn vào từng vị trí."}
+  else{const f=await ensureStudio("lab");const w=f.contentWindow;
+   if(typeof w.importParts!=="function")throw Error("Lab chưa sẵn sàng.");
+   if(f.contentDocument.getElementById("partsName")?.textContent&&!confirm("Thay bộ mảnh đang mở trong Lab?"))return;
+   await switchStudio("lab");if(grid){await w.importParts(list.map(x=>x.file),list.map(x=>x.slot))}
+   else{w.showAssignments(list.map(x=>x.file))}
+   fitStudio("lab");
+  }
+ }catch(e){await switchStudio("cut");status(e.message,true)}
+ finally{studioSending=false;buttons.forEach(b=>b.disabled=false)}
+}
+$("sendPart").onclick=()=>collectStudioParts("part");$("sendLab").onclick=()=>collectStudioParts("lab");
+document.querySelectorAll("[data-assign]").forEach(b=>b.onclick=async()=>{
+ try{const p=studioBank[Number($("bankSelect").value)];if(!p)throw Error("Chọn một mảnh trước.");if(p.preview.width>512||p.preview.height>512||p.file.size>2000000)throw Error("Mảnh quá lớn cho Ghép part (512×512, 2 MB). Thu nhỏ rồi nhập trực tiếp.");
+  const f=await ensureStudio("part"),d=f.contentDocument,inputs=d.querySelectorAll("#slots input[type=file]"),input=inputs[Number(b.dataset.assign)];if(!input)throw Error("Không thấy ô ghép.");
+  const dt=new f.contentWindow.DataTransfer();dt.items.add(p.file);input.files=dt.files;input.dispatchEvent(new f.contentWindow.Event("change",{bubbles:true}));$("bankResult").textContent="Đã gửi "+p.file.name+" vào ô "+b.textContent.replace("Gắn vào ","")+". Xem kết quả bên dưới.";
+ }catch(e){$("bankResult").textContent=e.message}
+});
+
 </script></html>
