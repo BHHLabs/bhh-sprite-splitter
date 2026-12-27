@@ -7,7 +7,7 @@
 </style></head><body><main><header><div><div class="brand">BHHLABS / GAME LAB</div><h1>Thử nghiệm 2.5D · Chibi Rig</h1><p>Ghép đầu, thân và chân • Di chuyển theo chiều sâu Z</p></div><div class="tags"><span id="hudState">Đứng yên</span><span id="hudCoords">X: 0 | Z: 0</span></div></header>
 <div class="stage"><canvas id="gameCanvas" aria-label="Mô phỏng game 2.5D"></canvas><span id="comboBadge" class="hidden">COMBO ×1</span><span id="debugBadge" class="hidden">PIVOT</span></div>
 <div class="layout"><section><div class="box"><h2>Điều khiển</h2><p>WASD / mũi tên • J đấm • K đá • Space nhảy</p><div class="touch"><div class="dpad"><button data-dir="up" class="touch-dir up" aria-label="Lên">↑</button><button data-dir="left" class="touch-dir left" aria-label="Trái">←</button><button data-dir="down" class="touch-dir down" aria-label="Xuống">↓</button><button data-dir="right" class="touch-dir right" aria-label="Phải">→</button></div><div class="attacks"><button id="btnTouchPunch">ĐẤM</button><button id="btnTouchKick">ĐÁ</button><button id="btnTouchJump">NHẢY</button></div></div><div class="row"><button data-preview="idle" class="preview-btn">Đứng</button><button data-preview="walk" class="preview-btn">Chạy</button><button data-preview="punch" class="preview-btn">Đấm</button><button data-preview="heavyPunch" class="preview-btn">Đấm mạnh</button><button data-preview="kick" class="preview-btn">Đá xoáy</button><button data-preview="jump" class="preview-btn">Nhảy</button><button id="btnResetDummies">Đặt lại bao cát</button></div></div>
-<div class="box" style="margin-top:12px"><h2>Chỉnh ghép &amp; biểu cảm</h2><div class="row"><button id="btnToggleDebug">Chế độ Khung Xương: TẮT</button><button data-expr="smile" class="expr-btn">Cười</button><button data-expr="angry" class="expr-btn">Gắt</button><button data-expr="grin" class="expr-btn">Nhe răng</button><button data-expr="shock" class="expr-btn">Sốc</button></div><label>Tách mảnh <span id="explodeValue">0%</span><input id="explodeSlider" type="range" min="0" max="100" value="0"></label><div class="part-editor"><h2>Ghép nhân vật thủ công</h2><label><input type="checkbox" id="manualMode"> Bật tự ghép (giữ mảnh đã chọn)</label><p>Chọn đầu, thân, chân bên dưới. Khi bật, kéo trực tiếp từng mảnh trên nhân vật để căn vị trí, hoặc chỉnh X/Y; tắt để về hoạt ảnh tự động.</p><div id="manualControls" class="manual-controls"></div><button id="resetManual">Đặt lại vị trí ghép</button></div><div class="slider"><label>Kích thước nhân vật<input id="actorScale" type="range" min="55" max="170" value="100"></label><label>Độ cao đầu<input id="headY" type="range" min="-35" max="35" value="0"></label><label>Độ cao thân<input id="bodyY" type="range" min="-35" max="35" value="0"></label></div></div></section>
+<div class="box" style="margin-top:12px;border-color:#a6f1d0"><h2>Chuyển động đã ghép</h2><p id="customMotionStatus" role="status" aria-live="polite">Chưa có chuỗi. Ghi tư thế ở Ghép part rồi chọn Dùng chuỗi trong Lab.</p><button id="customMotionOff" disabled>Về chuyển động mẫu</button><label>Mở JSON chuyển động<input id="customMotionFile" type="file" accept=".json,application/json"></label><small>Khi dùng chuỗi riêng: tôn trọng chính xác khung hình, thứ tự, thời lượng; phần chưa có giữ tư thế Đứng. Các thanh căn part mặc định không thay đổi bộ riêng.</small></div><div class="box" style="margin-top:12px"><h2>Chỉnh ghép &amp; biểu cảm</h2><div class="row"><button id="btnToggleDebug">Chế độ Khung Xương: TẮT</button><button data-expr="smile" class="expr-btn">Cười</button><button data-expr="angry" class="expr-btn">Gắt</button><button data-expr="grin" class="expr-btn">Nhe răng</button><button data-expr="shock" class="expr-btn">Sốc</button></div><label>Tách mảnh <span id="explodeValue">0%</span><input id="explodeSlider" type="range" min="0" max="100" value="0"></label><div class="part-editor"><h2>Ghép nhân vật thủ công</h2><label><input type="checkbox" id="manualMode"> Bật tự ghép (giữ mảnh đã chọn)</label><p>Chọn đầu, thân, chân bên dưới. Khi bật, kéo trực tiếp từng mảnh trên nhân vật để căn vị trí, hoặc chỉnh X/Y; tắt để về hoạt ảnh tự động.</p><div id="manualControls" class="manual-controls"></div><button id="resetManual">Đặt lại vị trí ghép</button></div><div class="slider"><label>Kích thước nhân vật<input id="actorScale" type="range" min="55" max="170" value="100"></label><label>Độ cao đầu<input id="headY" type="range" min="-35" max="35" value="0"></label><label>Độ cao thân<input id="bodyY" type="range" min="-35" max="35" value="0"></label></div></div></section>
 <aside class="box"><h2>Nhập tài nguyên</h2><p id="topImportStatus" role="status" aria-live="polite" style="padding:8px;border:1px solid #4b6d84;border-radius:8px;color:#f5ca78">Chọn ảnh hoặc kéo vào vùng bên dưới.</p><label id="sheetDrop" class="file-drop"><strong>↓ Thả sprite sheet 6×6</strong><small>Kéo một ảnh PNG/JPG/WebP vào đây hoặc chọn tệp</small><input id="sheetFile" type="file" accept="image/png,image/jpeg,image/webp"><span id="sheetName" class="drop-name"></span></label><label id="partsDrop" class="file-drop"><strong>↓ Thả các PNG đã cắt</strong><small>Kéo nhiều ảnh cùng lúc từ một thư mục x1–x4 hoặc chọn tệp</small><input id="partFiles" type="file" multiple accept="image/png,image/jpeg,image/webp"><span id="partsName" class="drop-name"></span></label><p class="note">Hỗ trợ part_r01_c01.png, sprite_001.png … sprite_036.png (chọn một bộ x1–x4), hoặc head.png, body.png, legs.png. Tên lạ có thể xếp theo thứ tự số/tên bằng chế độ dưới đây.</p><label>Thứ tự ghép<select id="partOrder"><option value="auto">Theo tên chuẩn (tự nhận)</option><option value="nro">NRO: 6 đầu + 12 thân + chân (ID số liên tiếp)</option><option value="natural">Theo thứ tự tên A–Z / 1–36</option><option value="manual">Chọn ô riêng cho từng ảnh</option></select></label><label>Nhập thư mục PNG (Windows/Chrome)<input id="folderFiles" type="file" webkitdirectory multiple></label><div id="assignPanel" hidden style="border:1px solid #4b6d84;padding:8px;border-radius:8px"><p>Chọn ô đúng của từng mảnh rồi bấm Ghép. R1C1–2: đầu; R1C3–R3C6: thân; R4–R5 và R6C1: chân; R6C2–5: đầu.</p><div id="assignList"></div><button id="applyAssignments" type="button">Ghép các mảnh đã chọn</button></div><label>Xóa nền ở viền ô<select id="bgMode"><option value="none">Giữ nền / dùng PNG alpha</option><option value="white">Nền trắng (thử nghiệm)</option><option value="gray">Nền xám (thử nghiệm)</option></select></label><label id="mapDrop" class="file-drop"><strong>↓ Thả ảnh nền bản đồ</strong><small>Kéo một ảnh nền vào đây hoặc chọn tệp</small><input id="mapFile" type="file" accept="image/png,image/jpeg,image/webp"><span id="mapName" class="drop-name"></span></label><button id="clearFiles">Về mẫu mặc định</button><p id="importStatus" role="status">Chọn sprite sheet để tự cắt 36 ô. Ảnh chỉ đọc tại máy; không tải lên GitHub.</p><div class="part-editor"><h2>Kho mảnh · thêm / xóa / đổi</h2><p>Chọn một ô bên dưới, sau đó thêm hoặc thay ảnh, hoặc kéo một mảnh sang ô khác để đổi chỗ. Chỉ sửa bản xem thử, không xóa tệp gốc.</p><p id="slotSelected" class="accent">Ô 01 (R1C1) · Trống</p><label>Thêm / thay ảnh cho ô đang chọn<input id="slotFile" type="file" accept="image/png,image/jpeg,image/webp"></label><div class="row"><button id="deleteSlot">Xóa mảnh</button><button id="undoSlot" disabled>Hoàn tác</button></div><div class="grid" id="partsPreview"></div></div><p class="note">Lưới đồng đều: đầu r1c1/2 và r6c2–5; thân hàng 1–3; chân hàng 4–6. Cần ảnh trong suốt để ghép đẹp; xóa nền tự động có thể không sạch. Nhân vật đổi hướng bằng lật trái/phải; chưa có sprite trước/sau.</p></aside></div>
 <footer><p>Sandbox chơi đơn · Không cần tài khoản · Chưa phải MMO hoặc map có vật lý hoàn chỉnh.</p></footer></main><script>
     // =========================================================================
@@ -155,7 +155,7 @@
         else if (action === 'jump') triggerJump();
         else if (action === 'walk') {
           player.state = 'walk';
-          player.previewLockTimer = 1.6;
+          player.previewLockTimer = Math.max(1.6, customDuration('walk'));
         } else {
           player.state = 'idle';
           player.previewLockTimer = 0;
@@ -188,6 +188,7 @@
     function triggerJump() {
       if (player.y === 0) {
         player.vy = 540;
+        player.customJumpDuration=customDuration('jump');player.customJumpTimer=0;
         player.state = 'jump';
         spawnDust(player.x, player.z, 6);
       }
@@ -199,13 +200,13 @@
       }
       if (type === 'punch') {
         player.comboStep = (player.comboStep + 1) % 3;
-        player.state = player.comboStep === 2 ? 'heavyPunch' : 'punch';
+        player.state = player.comboStep === 2 && (!customMotion||customMotion.clips.heavyPunch.length) ? 'heavyPunch' : 'punch';
       } else {
         player.state = type;
       }
       player.stateTimer = 0;
       player.attackHitDone = false;
-      player.attackDuration = player.state === 'heavyPunch' ? 0.42 : (player.state === 'kick' ? 0.40 : 0.28);
+      player.attackDuration = customDuration(player.state)||(player.state === 'heavyPunch' ? 0.42 : (player.state === 'kick' ? 0.40 : 0.28));
       player.previewLockTimer = 0;
     }
 
@@ -332,11 +333,10 @@
 
       // Jump physics
       if (player.y > 0 || player.vy > 0) {
-        player.y += player.vy * dt;
-        player.vy -= 1450 * dt;
+        if(player.customJumpDuration>0){player.customJumpTimer=Math.min(player.customJumpDuration,player.customJumpTimer+dt);const phase=player.customJumpTimer/player.customJumpDuration;player.y=4*100*phase*(1-phase);player.vy=400*(1-2*phase)/player.customJumpDuration;}else{player.y += player.vy * dt;player.vy -= 1450 * dt;}
         if (player.y <= 0) {
           player.y = 0;
-          player.vy = 0;
+          player.vy = 0;player.customJumpDuration=0;
           spawnDust(player.x, player.z, 5);
           if (!isAttacking) player.state = 'idle';
         }
@@ -390,6 +390,7 @@
         if (t.life <= 0) hitTexts.splice(i, 1);
       }
 
+      customStateTick(dt);
       // HUD sync
       hudState.textContent = `Trạng thái: ${STATE_LABELS[player.state] || player.state}`;
       hudCoords.textContent = `X: ${Math.round(player.x)} | Z: ${Math.round(player.z)}`;
@@ -606,6 +607,7 @@
       ctx.save();ctx.translate(player.x,player.z);ctx.fillStyle='#07112188';
       ctx.beginPath();ctx.ellipse(0,2,24*scale,8*scale,0,0,Math.PI*2);ctx.fill();ctx.restore();
       ctx.save();ctx.translate(player.x,player.z-player.y);ctx.scale(player.facing*scale,scale);
+      if(customMotion){partBounds=[];drawCustomPose();ctx.restore();return;}
       let walk=player.state==='walk', beat=Math.floor(t*9)%6, attack=['punch','heavyPunch','kick'].includes(player.state);
       let bob=walk?-Math.abs(Math.sin(t*14))*4:Math.sin(t*4)*1.5;
       let head={smile:0,angry:1,grin:33,shock:34}[player.expression]??0;
@@ -949,4 +951,17 @@ document.addEventListener('dragover',e=>{if(Array.from(e.dataTransfer?.types||[]
 document.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length){e.preventDefault();status('Thả ảnh vào một trong ba vùng Nhập tài nguyên.');}});
 $id('bgMode').addEventListener('change',splitSheet);
 $id('clearFiles').onclick=()=>{uploadNonce++;mapNonce++;sheetImage=mapImage=null;parts=Array(36).fill(null);slotHistory=[];nativeRig=false;$id('manualMode').checked=false;setManual(false);manualParts={head:0,body:3,legs:19};renderPartPreview();clearAssignments();$id('folderFiles').value='';$id('sheetFile').value=$id('partFiles').value=$id('mapFile').value='';['sheetName','partsName','mapName'].forEach(id=>$id(id).textContent='');status('Đã về mẫu mặc định.');};
+
+const MOTION_STATES=['idle','walk','punch','heavyPunch','kick','jump'];function validMotion(raw){if(!raw||raw.format!=='bhh-motion-v1'||!Number.isInteger(raw.anchorY)||raw.anchorY<0||raw.anchorY>256||!raw.clips||typeof raw.clips!=='object')throw Error('JSON chuyển động không hợp lệ.');let size=0,total=0;const clips={};for(const key of MOTION_STATES){const a=raw.clips[key]??[];if(!Array.isArray(a)||a.length>33)throw Error('Mỗi động tác tối đa 33 tư thế.');clips[key]=a.map(f=>{if(!f||!Number.isInteger(f.ms)||f.ms<40||f.ms>2000||typeof f.png!=='string'||!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(f.png))throw Error('Tư thế PNG không hợp lệ.');size+=f.png.length;total++;if(size>40e6||total>198)throw Error('Dự án chuyển động quá lớn.');return {png:f.png,ms:f.ms};});}return {format:'bhh-motion-v1',anchorY:raw.anchorY,clips};}
+async function decodeMotionImage(url){const im=new Image();im.src=url;await im.decode();if(im.naturalWidth!==256||im.naturalHeight!==256)throw Error('Khung chuyển động phải 256×256.');return im;}
+
+let customMotion=null,customClock=0,customLastState="",customLoadId=0;
+function customDuration(state){const list=customMotion?.clips[state];return list?.length?list.reduce((n,f)=>n+f.ms,0)/1000:0;}
+function customStateTick(dt){if(player.state!==customLastState){customLastState=player.state;customClock=0}else customClock+=dt;}
+async function loadCustomMotion(raw){const token=++customLoadId,p=validMotion(raw);if(!p.clips.idle.length)throw Error("Cần ít nhất một tư thế Đứng.");const clips={};for(const k of MOTION_STATES){clips[k]=[];for(const frame of p.clips[k]){const image=await decodeMotionImage(frame.png);clips[k].push({image,ms:frame.ms});}}if(token!==customLoadId)throw Error("Đã có bộ khác đang được mở.");customMotion={anchorY:p.anchorY,clips};customClock=0;customLastState="";player.state="idle";player.y=0;player.vy=0;player.customJumpDuration=0;player.stateTimer=0;player.previewLockTimer=0;player.comboStep=0;$id("customMotionOff").disabled=false;$id("customMotionStatus").textContent="Đang dùng chuỗi riêng · "+MOTION_STATES.filter(k=>clips[k].length).map(k=>STATE_LABELS[k]+": "+clips[k].length).join(" · ");}
+function drawCustomPose(){const k=customMotion.clips[player.state]?.length?player.state:"idle",seq=customMotion.clips[k];const total=seq.reduce((n,f)=>n+f.ms,0);let time=(["punch","heavyPunch","kick"].includes(k)&&k===player.state?player.stateTimer:(k==='jump'&&player.customJumpDuration>0?player.customJumpTimer:customClock))*1000;time=(k==="idle"||k==="walk")?time%total:Math.min(Math.max(0,time),total-.01);let f=seq[seq.length-1];for(const frame of seq){if(time<frame.ms){f=frame;break}time-=frame.ms;}ctx.drawImage(f.image,-128,-customMotion.anchorY,256,256);}
+function disableCustomMotion(){customLoadId++;customMotion=null;$id("customMotionOff").disabled=true;$id("customMotionStatus").textContent="Đang dùng chuyển động mẫu.";customClock=0;}
+$id("customMotionOff").onclick=disableCustomMotion;
+$id("customMotionFile").onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>45e6)throw Error("Tệp quá lớn.");await loadCustomMotion(JSON.parse(await f.text()))}catch(err){$id("customMotionStatus").textContent=err.message}finally{e.target.value=""}};
+
 </script></body></html>
